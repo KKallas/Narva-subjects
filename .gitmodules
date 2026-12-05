@@ -10,3 +10,6 @@
 [submodule "EST/2026-27/homework/AVeske/mg400-base-Fork"]
 	path = EST/2026-27/homework/AVeske/mg400-base-Fork
 	url = https://github.com/AVeske/mg400-base-Fork.git
+[submodule "EST/2026-27/homework/FrozenTo/RoboticsLesson"]
+	path = EST/2026-27/homework/FrozenTo/RoboticsLesson
+	url = https://github.com/FrozenTo/RoboticsLesson.git

@@ -43,7 +43,7 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
 
 **Peab olema tehtud**
 
-- [ ] Kirje kuju kokku lepitud Andmehõivega ja kõigi meeskondadega, kirjas failis `docs/record.md`. Iga välja nimi, ühik ja kust ta tuleb.
+- [ ] Kirje kuju kokku lepitud Andmehõivega ja kõigi meeskondadega ühises repos [narva-kirjed](https://github.com/KKallas/narva-kirjed): meeskond lisatud, vähemalt üks oma PR sees, teiste PR-idele heakskiit antud. `docs/record.md` viitab tagile `v1`. Iga välja nimi, ühik ja kust ta tuleb.
 - [ ] Andmebaas dropletis, kättesaadav ainult tunneli kaudu. Igal meeskonnal oma kasutaja ja õigus kirjutada ainult oma siltidega.
 - [ ] Jaam saadab iga tsükli kirje; droplet kirjutab ta andmebaasi meeskonna sildiga.
 - [ ] 500 kirjet saadetud ja üle loetud: mitu saadeti, mitu jõudis, mitu oli topelt. Kadunud kirjeid null.
@@ -110,6 +110,10 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
 
 Enne, kui midagi kuhugi saadetakse, lepivad kõik kokku, mis üks kirje on. Andmehõive Labor 4 ütleb, mis väljad nende tsükkel annab. Sinu töö on teha neist kuju, mis kehtib kõigile meeskondadele ja ei muutu.
 
+Kuju elab ühes kohas, kõigi meeskondade jaoks: **[github.com/KKallas/narva-kirjed](https://github.com/KKallas/narva-kirjed)**. Seal on kirje väljad, MQTT teemad ja lahtised küsimused, mille üle otsustate teie. Iga valik läheb sinna pull requestiga, ja PR läheb sisse alles siis, kui igast meeskonnast on keegi heaks kiitnud.
+
+**Rääkige enne omavahel läbi.** Kui iga meeskond paneb oma ettepaneku omaette, on seal varsti viis kuju, ja kellegi andmeid ei saa kellegi teise omadega võrrelda. Küsimus läheb kõigepealt issue'sse, kokkulepe tehakse seal, ja alles siis tuleb PR. Esimene PR: lisa oma meeskond faili `meeskonnad.md`. Kuju läheb lukku **27.11.26**, tagiga `v1`.
+
 Igal väljal on nimi, ühik ja päritolu. Iga kirje juures on meeskond, aeg ja tsükli number, ja tsükli number on unikaalne: sellest teab andmebaas, et sama kirje tuli kaks korda.
 
 ```
@@ -122,7 +126,7 @@ Igal väljal on nimi, ühik ja päritolu. Iga kirje juures on meeskond, aeg ja t
 
 Rõhukõver ja pilt on suured. Otsusta, kas nad lähevad andmebaasi või failina kõrvale ja kirjesse läheb ainult viide.
 
-Kirjuta üles: `docs/record.md` — iga väli, ühik, päritolu, kas silt või väli; mis kõverast ja pildist sai ja miks; kuupäev, millal kuju lukku pandi, ja kes allkirjastas.
+Kirjuta üles: `docs/record.md` — link ühise repo tagile `v1`; iga väli, ühik, päritolu, kas silt või väli; mis kõverast ja pildist sai ja miks; sinu meeskonna PR-id ja issue'd, ja milles te teistega ei olnud alguses nõus.
 
 #### 2. Tee andmebaasi
 
