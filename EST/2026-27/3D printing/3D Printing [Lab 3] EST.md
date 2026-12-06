@@ -111,9 +111,9 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
 * **Kas detailid lähevad üksteisest läbi (Interference)**
   [https://www.youtube.com/watch?v=wy6chd2hP24](https://www.youtube.com/watch?v=wy6chd2hP24)
 * **Printimise peatamine kindlal kihil PrusaSliceris**
-  (link puudu — YouTube: "PrusaSlicer pause print embed nut")
+  [https://help.prusa3d.com/article/insert-pause-or-custom-g-code-at-layer_120490](https://help.prusa3d.com/article/insert-pause-or-custom-g-code-at-layer_120490)
 * **O-rõnga soon**
-  (link puudu — YouTube: "o-ring groove design 3D printed seal")
+  [https://www.globaloring.com/o-ring-groove-design/](https://www.globaloring.com/o-ring-groove-design/)
 * **MG400 flants**
   [https://a360.co/4nruicX](https://a360.co/4nruicX)
 
@@ -131,7 +131,7 @@ Enne kui Fusioni avad, on kolm asja paberil.
 
 **Õhk.** Joonista teekond: pump → Y-liitmik → üks haru napale, teine klapile, ja klapist süstlale. Klapi kolmas ava läheb õhku. Märgi peale, kuhu süstal on ühendatud, kui klapil voolu ei ole. See peab olema õhk: kui midagi läheb valesti ja vool kaob, ei tohi süstlast midagi välja tulla. Märgi peale ka rõhuandur: ta käib teise Y-kiirliitmikuga voolikusse, kas pumba voolikusse enne klappi või klapi ja süstla vahele, nagu Andmehõive valis. Kui Andmehõive paneb napi harusse nõelventiili, märgi ka see. Märgi peale iga vooliku pikkus. Voolik klapi ja süstla vahel on ruum, mis tuleb enne täis pumbata, kui tilk liikuma hakkab, ja pärast tühjaks lasta, kui tilk peab lõppema — mida pikem, seda laisemalt tilk algab ja lõpeb. Andmehõive mõõdab seda; küsi neilt, kui pikk ta olla tohib.
 
-**Kaal.** Liida kokku. Käsi tõstab 500 g, ja see on kõik, mis flantsi küljes ripub, siis kui ripub kõige rohkem: tööriist, süstal UV-liimiga täis ja klaas napa küljes, kõik korraga. Täis süstal on raskem kui tühi, ja klaas on käe otsas kogu tõstmise ja kõvendamise aja. Mis jääb üle, on see, mida su prinditud osad kaaluda tohivad. Kui number on negatiivne, ei käi klapp käe otsa.
+**Kaal.** Liida kokku. Käsi tõstab 500 g, ja see on kõik, mis flantsi küljes ripub, siis kui ripub kõige rohkem: tööriist, süstal UV-liimiga täis ja klaas napa küljes, kõik korraga. Täis süstal on raskem kui tühi, ja klaas on käe otsas kogu tõstmise ja paigutamise aja (kõvendamise ajaks on klaas juba töökohal lahti lastud, et UV-lamp saaks klaasi kohale liikuda). Mis jääb üle, on see, mida su prinditud osad kaaluda tohivad. Kui number on negatiivne, ei käi klapp käe otsa.
 
 Siit tuleb selle labori esimene päris otsus: **kas klapp elab käe otsas või laua peal?** Käe otsas on voolik süstlani lühike ja tilk algab ja lõpeb teravalt, aga klapp on kaal ja tema juhe peab käega kaasa käima. Laua peal on käsi kerge, aga voolik on pikk. Mõlemad on kaitstavad. Vali numbritega.
 
@@ -199,7 +199,7 @@ Seega: sein, mis on rõhu all, on piisavalt paks ja perimeetreid on piisavalt, j
 
 **Survekatse.** Päis peab vastu pumba täie rõhu, mitte ainult doseerimise rõhu. Otsikul kork, napi haru kinni, et õhk sealt välja ei läheks, klapp voolu all, pump puhub täisvõimsusel, kuni rõhk enam ei tõuse. Selle numbri näitab Andmehõive andur, ja see on pumba suurim rõhk. Kui päis selle välja kannatab, kannatab ta ka doseerimist.
 
-**Lekkekatse.** Süstla otsikul kork peal, napi haru kinni. Pump puhuma, klapp voolu alla, pump seisma. Klapp jääb voolu alla kogu katse ajaks: vooluta laseb ta süstla õhku. Vaata Andmehõive anduri pealt, kui palju rõhk viie minutiga langeb. Siis seebivesi igale liitekohale: voolik, vooliku ots klapi kinnituses, klapp, süstla päis. Mullid näitavad kohta. Paranda ja korda. Seejärel sada klapi lülitust ja sama katse uuesti, sest liitekoht, mis pidas esimesel päeval, ei pruugi pidada pärast sadat tõmblust.
+**Lekkekatse.** Süstla otsikul kork peal, napi haru kinni. Pump puhuma, klapp voolu alla; kui rõhk on üleval, sulge/pigista kinni ka pumbapoolne voolik enne pumba seiskamist (muidu lekib rõhk seisva pumba klappidest tagasi välja ja sa mõõdad pumpa, mitte oma päist). Klapp jääb voolu alla kogu katse ajaks: vooluta laseb ta süstla õhku. Vaata Andmehõive anduri pealt (andur peab olema suletud poolel), kui palju rõhk viie minutiga langeb. Siis seebivesi igale liitekohale: voolik, vooliku ots klapi kinnituses, klapp, süstla päis. Mullid näitavad kohta. Paranda ja korda. Seejärel sada klapi lülitust ja sama katse uuesti, sest liitekoht, mis pidas esimesel päeval, ei pruugi pidada pärast sadat tõmblust.
 
 Kirjuta üles: kust su päis esimesel korral lekkis ja mis selle parandas; mis rõnga valisid komplektist, soone mõõdud ja kust need tulid; pumba suurim rõhk ja kas päis selle välja kannatas; read failis `docs/leak_test.csv` (katse number, rõhk alguses, rõhk 5 minuti pärast, kus lekkis, mis parandas); tulemus enne ja pärast sadat lülitust.
 
@@ -222,7 +222,7 @@ Kirjuta üles: uuendatud `layout.md` prügitopsi ja parkimiskohaga; read failis 
 
 ### Ohutus
 
-* **405 nm valgus ja silmad.** Valgustamine käib katte all, nii et valgus välja ei paista. 405 nm on UV ja nähtava valguse piiril: silm näeb teda tuhmi violetsena, palju nõrgemana, kui ta tegelikult on, ja võrkkest saab kahju enne, kui valgus ere tundub. LED-i ei vaadata, ei varjuga ega ilma, ja käsi ega nahka katte alla ei panda. Kui LED on draiveri küljes, on kõigil laua ääres kaitseprillid 405 nm jaoks ees. Laigu katse käib samuti katte all, kõige väiksema vooluga, lamp suunatud laua poole, mitte kunagi silmade kõrgusele.
+* **405 nm valgus ja silmad.** Valgustamine käib katte all, nii et valgus välja ei paista. 405 nm on UV ja nähtava valguse piiril: silm näeb teda tuhmi violetsena, palju nõrgemana, kui ta tegelikult on, ja võrkkest saab kahju enne, kui valgus ere tundub. LED-i ei vaadata, ei varjuga ega ilma, ja käsi ega nahka katte alla ei panda. Kui LED on draiveri küljes, on kõigil laua ääres kaitseprillid 405 nm jaoks ees. Laigu joondamise katse valgel paberil käib ilma katteta ainult kõige väiksema vooluga, prillid ees, lamp suunatud otse laua poole, mitte kunagi silmade kõrgusele; lekkekatse käib kinnise katte all.
 * **Selles laboris vaiku süstlas ei ole.** Lekkekatse käib õhu ja seebiveega. Kui laual on süstal vaiguga, on otsikul kork peal ja käes nitriilkindad: kõvenemata vaik ärritab nahka.
 * **Rõhk.** Korgiga süstal pumba täie rõhu all on suletud anum. Katse ajal on ta hoidikus, mitte käes. Vooluta klapp laseb süstla rõhu ise õhku: enne kui süstla ära võtad, on klapp vooluta.
 * Lahtine voolik rõhu all lendab; ära suuna kellegi poole.

@@ -18,7 +18,7 @@ Viis osa:
 
 **3. Kaks uut versiooni** — mõlemal täpselt samad liidesed kui originaalil. Käsitsi versioon samas Fusioni failis: ribid sinna, kust jõud läbi käib, seinad otsiku laiuse kordsed, kaldserv toe asemel, polt kannab tõmmet ja plast ainult survet. Generatiivne versioon: mis peab jääma, kuhu materjali panna ei tohi, koormused varuteguriga 2 ja tootmise piirangud. Vali üks tulemus mõõdiku järgi ja tee temast keha, mis prindib ilma tugede metsata. Tulemus: kaks uut versiooni Fusionis ja generatiivse uuringu seadistus.
 
-**4. Simulatsioon enne printi** — kõik kolm versiooni sama koormuse, samade kinnituste ja sama võrgusilma suurusega. Ennustus on kirjas enne, kui esimene eksemplar printerist tuleb: kus ta murdub ja millise jõu juures. Simulatsioon arvestab materjali, mis on igas suunas ühesugune; prinditud detail ei ole, ja Labori 1 suhe ütleb, kui palju. Siis iga versioon kolmes asendis läbi slaiseri. Tulemus: simulatsiooni pildid, ennustus kuupäevaga ja üheksa orientatsiooni tabel.
+**4. Simulatsioon enne printi** — kõik kolm versiooni sama koormuse, samade kinnituste ja sama võrgusilma suurusega. Ennustus on kirjas enne, kui esimene eksemplar printerist tuleb: kus ta murdub ja millise jõu juures. Simulatsioon arvestab materjali, mis on igas suunas ühesugune; prinditud detail on kihtide vahelt mitu korda nõrgem — arvesta seda ennustuses. Siis iga versioon kolmes asendis läbi slaiseri. Tulemus: simulatsiooni pildid, ennustus kuupäevaga ja üheksa orientatsiooni tabel.
 
 **5. Katse ja võrdlus** — iga versioon prinditud kolm korda samal printeril ja sama filamendiga, kaalutud ja mõõdetud. Katse käib segamini järjekorras, mitte esimesena kõik originaalid. Võitja läheb lauale, ja kõik, mis temast sõltub, mõõdetakse üle. Tulemus: `data/test.csv`, võrdlustabel ennustusega mõõdetu kõrval, ja üks lõik vastusega, kas käsitsi oli parem kui generatiivne ja miks.
 
@@ -26,7 +26,7 @@ Viis osa:
 
 Repo ja töökord on Laborist 1 olemas ja samad. Tervet töölehte üle kopeerida ei ole vaja — too oma repo juurde see, mida vaja, ja täida `README.md` oma numbrite ja otsustega. Iga print on uus versioon; vana jääb alles. Ei tulnud esimesel korral välja, tule homme tagasi ja proovi uuesti.
 
-Esimesel päeval uusi osi ei ole — ehita sellest, mis riiulil on. Materjal on PLA, ja kõik versioonid prinditakse ühel ja samal printeril. Laud teeb samal ajal Andmehõive L4 tsükleid originaaldetailidega: lepi kokku, millal detail vahetatakse. Tõmbekatsel on kaitseprillid ees ja robot tõmbab 20 % kiirusel.
+Esimesel päeval uusi osi ei ole — ehita sellest, mis riiulil on. Materjal on PLA, ja kõik versioonid prinditakse ühel ja samal printeril. Laud teeb samal ajal Andmehõive L4 tsükleid originaaldetailidega: lepi kokku, millal detail vahetatakse. Tõmbekatsel on kaitseprillid ees; murdumiskatse käib väljaspool robotit (MG400 peatub ~12 N juures), roboti enda katsed 20 % kiirusel.
 
 ### Komponendid selle labori jaoks
 

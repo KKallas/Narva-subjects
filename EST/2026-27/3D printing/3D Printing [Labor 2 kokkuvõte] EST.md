@@ -6,7 +6,7 @@
 
 ### Mida teete
 
-Töölaud on olemas ja selle disain ka: Fusioni fail [MG 400 rakis.f3z](MG%20400%20rakis.f3z) ja kirjeldus [MG 400 rakis.md](MG%20400%20rakis.md), mida on hea anda oma AI agendile, et ta teaks, mis Fusionis juba tehtud on. Laud on PLA-st prinditud. Robot seisab oma aluses ja tema ees on **Gridfinity ruudustik**, 7 × 10 ruutu, samm 42 mm. Kõik, mis laua peal elab, on Gridfinity hoidik, mis kukub ruudustikku. Ruudu nimi on täht ja märgiga number, näiteks `B-2`: täht on kaugus robotist, number on külg keskjoonest.
+Töölaud on olemas ja selle disain ka: Fusioni fail [MG 400 rakis.f3z](https://github.com/KKallas/Narva-subjects/blob/main/EST/2026-27/3D%20printing/MG%20400%20rakis.f3z) ja kirjeldus [MG 400 rakis.md](https://github.com/KKallas/Narva-subjects/blob/main/EST/2026-27/3D%20printing/MG%20400%20rakis.md), mida on hea anda oma AI agendile, et ta teaks, mis Fusionis juba tehtud on. Laud on PLA-st prinditud. Robot seisab oma aluses ja tema ees on **Gridfinity ruudustik**, 7 × 10 ruutu, samm 42 mm. Kõik, mis laua peal elab, on Gridfinity hoidik, mis kukub ruudustikku. Ruudu nimi on täht ja märgiga number, näiteks `D-2`: täht on kaugus robotist, number on külg keskjoonest.
 
 Aasta lõpuks paneb MG400 kokku sildi: AtomS3, mille peale on liimitud polükarbonaatklaas ja mille all on akumoodul. See on väike tootmisliin, ja tootmisliinil on alati sama kuju: **sisend** (mitu objekti, igaühte mitu ühikut), **töökohad** (nii palju, kui on samme, mida üks robot korraga teeb) ja **väljund** (tavaliselt kaks: põhiväljund ja praak). See labor teeb hoidikud kõigi kolme jaoks. Hoidik tuleb ruudustikust välja ja läheb tagasi, ja detail on ikka samas kohas, ilma et robotile midagi uuesti õpetataks.
 
