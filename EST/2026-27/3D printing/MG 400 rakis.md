@@ -52,11 +52,12 @@ Robot frame: assumed X_robot = −x, Y_robot = −y (robot rotated 180° about Z
 
 Practical reach zones (radius from J1):
 
-* Best accuracy / work zone: r ≤ 300 mm: letters A–C, numbers −3 … +3. Put the workpiece fixture (where the actual operation happens) here.
-* Normal: 300–400 mm: fine for input/output holders.
+* Inner dead zone: r < ~200–245 mm depending on Z height (per MG400 URDF: R_min ≈ 245 mm at Z = 20 mm, 235 mm at Z = 40 mm, 196 mm at Z = 120 mm). Inner cells such as `A±1..3` and `B±1..2` are unreachable near table height.
+* Best accuracy / work zone: ~245–300 mm (e.g. `C±3..±5`, `D-3..D+3`). Put the workpiece fixture (where the actual operation happens) here.
+* Normal: 300–400 mm (`D±4..±5`, `E`, `F`, `G-2..G+2`): fine for input/output holders.
 * Near the limit: > 400 mm: cells G-5, G-4, G-3, G+3, G+4, G+5 (radii 405–435 mm); avoid for anything that needs depth or accuracy.
 
-Recommended layout convention for lessons: input holder on one side (numbers −5 … −3), workpiece fixture in the middle (numbers −2 … +2, letters A–C), output holder on the other side (numbers +3 … +5). The arm then sweeps in one direction through the process.
+Recommended layout convention for lessons: input holder on one side (numbers −5 … −3), workpiece fixture in the middle (numbers −2 … +2, letters C–D outside the inner dead zone), output holder on the other side (numbers +3 … +5). The arm then sweeps in one direction through the process.
 
 ### Cell table (model frame)
 
@@ -163,7 +164,7 @@ What each holder type must do:
 
 ## 7. Calibration procedure (for instructions to include)
 
-1. Put a 1×1 "calibration bin" with a sharp centre point or cross-hair in a known cell (suggested B-2, close and accurate).
+1. Put a 1×1 "calibration bin" with a sharp centre point or cross-hair in a known reachable cell (suggested `D-2`, r = 273 mm — outside the inner dead zone and unobstructed).
 2. Jog the robot tool tip onto it and record the robot coordinates.
 3. Offset = recorded − computed (from §4 with the frame mapping in §2).
 4. Apply the same offset to every cell. Check one far cell (e.g. E+3) to verify the rotation/mapping; if it's off by more than ~1 mm the frame mapping in §2 is wrong and must be fixed (rotation sign or axis swap).

@@ -64,9 +64,9 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
 
 ### Sisendid
 
-* 3D printimise L1-st: lõtk, kihtide vahelise ja piki kihti murdumise suhe, painde- ja murdumise numbrid, roboti tõmbekatse meetod.
+* 3D printimise L1-st: lõtk, painde- ja murdumise numbrid.
 * 3D printimise L2-st: hoidikud ja ruudustik, tagasipanemise katse ja selle numbrid. Ümber tehtud hoidik peab need numbrid säilitama.
-* 3D printimise L3-st: tööriist, klapi kinnitus, süstla päis, kaalueelarve ja kolm nihet failis `tool_offsets.md`. Ümber tehtud tööriista detail peab nihked säilitama või uuesti mõõtma.
+* 3D printimise L3-st: tööriist, klapi kinnitus, süstla päis, kaalueelarve ja neli nihet failis `tool_offsets.md`. Ümber tehtud tööriista detail peab nihked säilitama või uuesti mõõtma.
 * Andmehõive L4-st: laud teeb samal ajal sadu tsükleid originaaldetailidega. Lepi kokku, millal detail vahetatakse, et nende andmed ei läheks pooleks.
 
 ### Vahendid
@@ -74,7 +74,7 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
 1. Fusion, hariduslitsents, simulatsiooni ja generatiivse disaini tööruumiga
 2. PrusaSlicer, üks ja sama printer kõigi versioonide jaoks, PLA
 3. Nihik, köögikaal (1 g)
-4. MG400 jaamaga, tõmbekatse jõu mõõtmine Laborist 1, konks ja rakis
+4. MG400 jaamaga (kasutuskordade ja jäikuse katseks); tugevuskatseks väline dünamomeeter / pagasikaal või raskused, konks ja rakis
 5. Originaaldetail nii, nagu ta prinditi; kui ta on katki, prindi ta uuesti sama `.3mf`-ist muutmata kujul
 6. Kasutuskordade mõõdikuks: vastasdetailid (süstlad, klaasid, klapp) ja loendur
 7. Jupyter Lab
@@ -118,9 +118,9 @@ Kirjuta üles: detail, mõõdik ja põhjus; koormus ühe lausega, suund ja suuru
 
 Enne, kui midagi ümber joonistad, tea, mis sul on.
 
-**Originaal.** Prindiaeg ja mass slaiserist ja kaalult, tugi grammides, orientatsioon ja miks just see. Nõrk koht: kus ta Labori 1–3 katsetes murdus või kus tal on kulumise jälg. Ja kus materjal ei tee midagi: seinad, mis on paksemad, kui vaja, täidis, mis ei kanna, kohad, kust jõud läbi ei käi. Labori 1 kihtide pindala kõver Z suunas näitab, kuhu prindiaeg läheb.
+**Originaal.** Prindiaeg ja mass slaiserist ja kaalult, tugi grammides, orientatsioon ja miks just see. Nõrk koht: kus ta Labori 1–3 katsetes murdus või kus tal on kulumise jälg. Ja kus materjal ei tee midagi: seinad, mis on paksemad, kui vaja, täidis, mis ei kanna, kohad, kust jõud läbi ei käi. Slaiseri eelvaade kihtide kaupa näitab, kuhu prindiaeg läheb.
 
-**Katse.** Sama katse käib kõigi kolme versiooni peal, nii et ta peab olema korratav: rakis, mis hoiab detaili alati samamoodi, jõu suund, roboti kiirus, ja mis on "katki" või "tolerantsist väljas". Tugevuse mõõdikul tõmbab robot Labori 1 meetodiga, kolm eksemplari versiooni kohta. Kasutuskordade mõõdikul käib robot vastasdetailiga läbi kuni sada korda või seni, kuni mõõdetud omadus tolerantsist välja läheb.
+**Katse.** Sama katse käib kõigi kolme versiooni peal, nii et ta peab olema korratav: rakis, mis hoiab detaili alati samamoodi, jõu suund, ja mis on "katki" või "tolerantsist väljas". Tugevuse mõõdikul tee koormuskatse väljaspool robotit (dünamomeetri / pagasikaalu või raskustega — MG400 kokkupõrke tuvastus peatub juba ~12 N juures, enne kui päris PLA detail murdub), kolm eksemplari versiooni kohta; kui mõõdad jäikust/läbipainet alla 10 N koormusel, sobib ka robot. Kasutuskordade mõõdikul käib robot vastasdetailiga läbi kuni sada korda või seni, kuni mõõdetud omadus tolerantsist välja läheb.
 
 Proovi katse originaali peal läbi, enne kui joonistad. Katse, mida esimest korda proovitakse uue detaili peal, mõõdab katset, mitte detaili.
 
@@ -140,9 +140,9 @@ Kirjuta üles: mõlema versiooni Fusioni fail ja ekraanipilt; generatiivse uurin
 
 Kõik kolm versiooni lähevad läbi sama simulatsiooni: sama koormus, samad kinnitused, sama võrgusilma suurus. Kirjuta iga versiooni kohta ennustus — kus ta murdub ja millise jõu juures — **enne**, kui esimene eksemplar printerist tuleb.
 
-Simulatsioon arvestab materjali, mis on igas suunas ühesugune. Prinditud detail ei ole: kihtide vahelt on ta mitu korda nõrgem. Labori 1 suhe ütleb, kui palju. Kirjuta üles, kuidas sa selle ennustusse tõid.
+Simulatsioon arvestab materjali, mis on igas suunas ühesugune. Prinditud detail ei ole: kihtide vahelt (Z-suunas) on ta mitu korda nõrgem kui piki kihti (XY-tasandil). Kirjuta üles, millise kordaja või kirjandusest/proovitükilt saadud suhte sa ennustusse tõid ja miks.
 
-Siis orientatsioon: iga versioon kolmes asendis läbi slaiseri. Üheksa rida tabelis — prindiaeg, tugi, ja kus kihid on jõu suhtes. Vali iga versiooni asend mõõdiku järgi: prindiaja mõõdikul kiireim, tugevuse ja kasutuskordade mõõdikul see, kus kihid jäävad jõuga risti.
+Siis orientatsioon: iga versioon kolmes asendis läbi slaiseri. Üheksa rida tabelis — prindiaeg, tugi, ja kus kihid on jõu suhtes. Vali iga versiooni asend mõõdiku järgi: prindiaja mõõdikul kiireim, kaalu mõõdikul kergeim (vähim tugi), tugevuse ja kasutuskordade mõõdikul see, kus kihid jäävad tõmbe- või paindejõuga paralleelselt (piki kihte, mitte kihtide vahelt lahti rebides).
 
 Kirjuta üles: simulatsiooni seadistus ja pildid; ennustus iga versiooni kohta kuupäevaga; üheksa orientatsiooni tabel ja valik.
 
@@ -160,8 +160,8 @@ Kirjuta üles: `data/test.csv` (versioon, eksemplar, prindiaeg, mass, tulemus, m
 
 ### Ohutus
 
-* **Tõmbekatse.** Prinditud detail murdub äkki ja tükid lendavad. Kaitseprillid ees, käed eemal, robot tõmbab 20 % kiirusel.
-* **Roboti jõud.** Robot ei ole tõmbemasin: tema jõud on piiratud ja kokkupõrke tuvastus peatab ta. Ära tõsta jõudu üle selle, mida Labori 1 mõõtmine lubas.
+* **Tõmbekatse.** Prinditud detail murdub äkki ja tükid lendavad. Kaitseprillid ees, käed eemal; murdumiskatse käib väljaspool robotit (dünamomeeter / raskused), roboti enda katsed 20 % kiirusel.
+* **Roboti jõud.** Robot ei ole tõmbemasin: nimikoormus on 500 g (~5 N) ja kokkupõrke tuvastus peatab ta ~12 N juures. Ära kasuta MG400 detailide purustamiseks.
 * **Laud ja Andmehõive tsüklid.** Detaili vahetus käib siis, kui robot on keelatud ja Andmehõive meeskond teab.
 * Printeri otsik on 200–230 °C. Pintsetid, mitte sõrmed.
 * Robot: käed ei ole laual, kui robot on sisse lülitatud. Hädastopp käeulatuses.

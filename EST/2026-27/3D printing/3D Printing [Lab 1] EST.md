@@ -114,9 +114,9 @@ Pane hoidik roboti külge. Robot joonistab tähe, mida ESP32 näitab.
 
 ### Komponendid järgmiseks laboriks
 
-Tellimuse paneb kokku meeskond ise, jagatud Google Sheetis. Tellimus läheb välja 22.09.26.
+Tellimuse paneb kokku meeskond ise ühises tellimistabelis: [https://moodle.ut.ee/mod/url/view.php?id=1535601](https://moodle.ut.ee/mod/url/view.php?id=1535601). Tellimus läheb välja 22.09.26.
 
-Mida võib vaja minna: PLA, PETG, poldid ja mutrid klambrite jaoks (töölaud on 16 mm alumiiniumvardad 120 mm sammuga, nii et kinnitus haarab varda ümbert), M3 kuumsisestused, magnetid. Kirjuta sinna see, mida sul selle labori järgi päriselt puudu jäi.
+Mida võib vaja minna: PLA, PETG, poldid ja mutrid kinnituste jaoks, 6 × 2 mm magnetid Gridfinity hoidikutele (töölaud on järgmises laboris 3D-prinditud Gridfinity ruudustik, 42 mm sammuga). Kirjuta sinna see, mida sul selle labori järgi päriselt puudu jäi.
 
 ### Hindamiskriteeriumid
 

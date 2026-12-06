@@ -141,23 +141,24 @@ Ruudu nimi on täht ja märgiga number, näiteks `B-2` või `E+3`.
 * Ruudu keskpunkt, mudeli koordinaatides, nullpunkt roboti J1 teljel:
   `x = −139,5 − 42 · täht`, kus A = 0 … G = 6
   `y = 42 · number − 21`, kui number on plussiga, ja `y = 42 · number + 21`, kui miinusega
-* Roboti enda koordinaadid on eeldatavasti samad, pööratud 180° ümber Z. Seda ei ole kontrollitud, nii et kalibreeri (vaata osa 2).
+* Roboti enda koordinaadid on eeldatavasti samad, pööratud 180° ümber Z (`X_robot = −x`, `Y_robot = −y`). Seda ei ole kontrollitud, nii et kalibreeri (vaata osa 2).
 
 **Kuhu robot ulatub**
 
 | Kaugus J1 teljest | Ruudud | Milleks |
 | :--- | :--- | :--- |
-| kuni 300 mm | tähed A–C, numbrid −3 … +3 | kõige täpsem; siia käib töökoht |
-| 300–400 mm | ülejäänud | sisend ja väljund |
+| kuni ~245 mm (sõltub Z-kõrgusest) | nt A-3 … A+3, B-2 … B+2 (laua tasapinnal ka B±3/±4, C±1…±2) | sisemine surnud tsoon — käsi ei ulatu madalale |
+| ~245–300 mm | nt C±3…±5, D-3 … D+3 | kõige täpsem; siia käib töökoht |
+| 300–400 mm | ülejäänud (D±4…±5, E, F, G-2 … G+2) | sisend ja väljund |
 | üle 400 mm | G-5, G-4, G-3, G+3, G+4, G+5 | väldi |
 
-Tavaline paigutus: sisend ühel pool (numbrid −5 … −3), töökoht keskel (numbrid −2 … +2, tähed A–C), väljund teisel pool (numbrid +3 … +5). Käsi liigub siis läbi protsessi ühes suunas.
+Tavaline paigutus: sisend ühel pool (numbrid −5 … −3), töökoht keskel (numbrid −2 … +2, tähed C–D väljaspool sisemist surnud tsooni), väljund teisel pool (numbrid +3 … +5). Käsi liigub siis läbi protsessi ühes suunas.
 
 **Hoidik on Gridfinity kast**
 
 * Välismõõt 42 · n − 0,5 mm, ehk ühe ruudu hoidik on 41,5 mm. Välisnurga raadius 3,75 mm.
 * Jalg on standardne Gridfinity jalg, 4,75 mm kõrge. Võta see valmis generaatorist või teegist; ära joonista seda silma järgi.
-* Mitme ruudu hoidik (2 × 1, 2 × 2, 3 × 2) on lubatud ja jäigem. Üks prinditud tükk kuni 250 × 250 mm.
+* Mitme ruudu hoidik (2 × 1, 2 × 2, 3 × 2) on lubatud ja jäigem. Üks prinditud tükk peab mahtuma labori printeri lauale (Prusa CORE One 250 × 220 mm; Bambu X1C 256 × 256 mm).
 * Soovi korral 6 × 2 mm magnetid jala sisse.
 * Ruudustiku pealispind on 24 mm laua pinnast ja 7,28 mm roboti talla tasapinnast kõrgemal. Hoidiku jala ülaserv jääb umbes 0,1 mm ruudustiku pinnast kõrgemale. Mõõda päris laua peal üle, enne kui Z-i usaldad.
 * Kõrged osad (üle 60 mm) ei käi sinna, kust käsi üle liigub. Roboti poolses küljes kõrget seina ei ole.
@@ -189,9 +190,9 @@ Kirjuta üles: protsessi sammud; mitu töökohta ja miks; mitu väljundit ja mis
 
 Esimene print on kõige väiksem: **kalibreerimishoidik**, 1 × 1, keskel terav tipp või rist. Ta teeb kaks tööd. Esiteks näitab ta, kas sinu Gridfinity jalg istub selles ruudustikus sinu printeri ja Labori 1 lõtkuga — enne kui prindid midagi suurt. Teiseks kalibreerid sa temaga roboti:
 
-1. Pane ta ruutu B-2.
+1. Pane ta ruutu D-2 (`r = 273 mm`, väljaspool sisemist surnud tsooni).
 2. Vii tööriista tipp jaamaga tema keskpunkti ja kirjuta roboti koordinaadid üles.
-3. Nihe = mõõdetud − arvutatud (valem osas "Töölaud").
+3. Nihe = mõõdetud − arvutatud (valem osas "Töölaud" koos 180° märgivahetusega `X_robot = −x`, `Y_robot = −y`).
 4. Kontrolli ühte kauget ruutu, näiteks E+3. Kui viga on üle 1 mm, on telgede suund valesti eeldatud, mitte sinu hoidik vale.
 5. Z: puuduta ühe korra ruudustiku pealispinda.
 
