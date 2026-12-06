@@ -66,8 +66,8 @@ Esimene asi on tellimus. Esimesel päeval uusi osi ei ole: mõtle välja, mida s
 
 * **AtomS3**: viigud, ADC viigud, ekraan, nupp
   [https://docs.m5stack.com/en/core/AtomS3](https://docs.m5stack.com/en/core/AtomS3)
-* **ESP32 ADC ja UART Arduinos**
-  [https://randomnerdtutorials.com/esp32-adc-analog-read-arduino-ide/](https://randomnerdtutorials.com/esp32-adc-analog-read-arduino-ide/)
+* **ESP32-S3 ADC ja UART Arduinos** (pane tähele: ESP32-S3 ADC kalibreeritud ulatus 11/12 dB sumbuvusel on ~3,1 V, mitte 3,3 V — kasuta `analogReadMilliVolts()`)
+  [https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html)
   [https://randomnerdtutorials.com/esp32-uart-communication-serial-arduino/](https://randomnerdtutorials.com/esp32-uart-communication-serial-arduino/)
 * **pyserial**, arvuti pool
   [https://pyserial.readthedocs.io/](https://pyserial.readthedocs.io/)
@@ -98,9 +98,9 @@ Kirjuta üles: tabel ja otsus faili `docs/sensor_choice.md`; tellimus Mouseri to
 
 #### 2. Andur ja esimene signaal
 
-MPX5700AP maketeerimisplaadil: 5 V, GND, Vout → ADC viik. Andur otse ADC-sse, vahel ei ole midagi: ei jagurit, ei op-ampi, ei filtrit. See on meelega. Labor 2 paneb vahele kõigepealt jaguri, siis op-ampi, ja võrdleb nelja spektrit. Võrdlus on olemas ainult siis, kui toores signaal on siin mõõdetud ja alles. Multimeeter enne, kui Atom külge läheb: toide 5 V, Vout atmosfääril umbes 0,85 V. Atomil iga 10 ms: loe ADC → kPa → ekraan → üks rida UART-i. Arvutis Python, mis kirjutab CSV veergudega `t_ms, adc, p_kpa, pump`. Kontroll: 10 s logi on 1000 ± 5 rida, ja ADC on multimeetriga 2 % piires nõus.
+MPX5700AP maketeerimisplaadil: 5 V, GND, Vout → ADC viik. Andur otse ADC-sse, vahel ei ole midagi: ei jagurit, ei op-ampi, ei filtrit. See on meelega. Labor 2 paneb vahele op-ampi (või suurema väljundiga anduri puhul jaguri) ja võrdleb toorest signaali konditsioneeritud signaaliga. Võrdlus on olemas ainult siis, kui toores signaal on siin mõõdetud ja alles. Multimeeter enne, kui Atom külge läheb: toide 5 V, Vout atmosfääril umbes 0,85 V. Atomil iga 10 ms: loe ADC (`analogReadMilliVolts()`, sest ESP32-S3 täisskaala on ~3,1 V, mitte 3,3 V) → kPa → ekraan → üks rida UART-i. Arvutis Python, mis kirjutab CSV veergudega `t_ms, adc, p_kpa, pump`. Kontroll: 10 s logi on 1000 ± 5 rida, ja ADC on multimeetriga 2 % piires nõus.
 
-MPX5700AP on vale skaalaga, aga absoluutne, ja atmosfäär on tema skaala sees: −70 kPa on 31 kPa absoluutset, +110 kPa on 211 kPa, väljund 0,40–1,56 V. Kogu pumba ulatus on 26 % tema skaalast, umbes 125 Pa ühe ADC sammu kohta. Ülekandefunktsioon: `Vout = 5 · (0.0012858 · P + 0.04)`, P kPa absoluutne.
+MPX5700AP on vale skaalaga, aga absoluutne, ja atmosfäär on tema skaala sees: −70 kPa on 31 kPa absoluutset, +110 kPa on 211 kPa, väljund 0,40–1,56 V. Kogu pumba ulatus on 26 % tema skaalast, umbes 118 Pa ühe ADC sammu kohta (3,1 V täisskaalal; ~125 Pa, kui eeldada 3,3 V). Ülekandefunktsioon: `Vout = 5 · (0.0012858 · P + 0.04)`, P kPa absoluutne.
 
 Kirjuta üles: Pa ühe ADC sammu kohta, müra LSB-des pump väljas ja pump sees, spektri tipud nimedega (pumba mootor, MG400 servod, USB toide, 50 Hz), vähemalt kaks neist kontrollitud allika väljalülitamisega. Falstadi skeem andur → ADC koos müraallikaga, simuleeritud müra mõõdetu vastu.
 
@@ -157,7 +157,7 @@ Lühike vajutus käib tähestikku läbi, pikk vajutus saadab `{"letter":"A"}` Nu
 
 ### Komponendid selle labori jaoks
 
-Tellimus läheb välja 22.09.26 ja jõuab kohale enne kaitsmist. Valmis nimekirja ei ole: meeskond paneb tellimuse ise kokku osa 1 põhjal. Mõtle näiteks, kas MPX5700AP jääb või tuleb uus andur ja kas ka varuks, ja kas voolikuliitmikke ja korke jätkub.
+Tellimus läheb välja 22.09.26 ja jõuab kohale enne kaitsmist. Valmis nimekirja ei ole: meeskond paneb tellimuse ise kokku osa 1 põhjal faili `docs/bom.md` ja kannab read ühisesse tellimistabelisse: [https://moodle.ut.ee/mod/url/view.php?id=1535601](https://moodle.ut.ee/mod/url/view.php?id=1535601). Mõtle näiteks, kas MPX5700AP jääb või tuleb uus andur ja kas ka varuks, ja kas voolikuliitmikke ja korke jätkub.
 
 ### Hindamiskriteeriumid
 
@@ -191,8 +191,8 @@ Repos on kaustas `data-acquisition/lab1/`: `src/` püsivara ja logijaga, `data/`
 
 **Väljundid**
 * Nutikad Lahendused L1: täht jaama; pumba juhtimise loogika ja lülituspunktid failis `docs/pump_control.md`.
-* Andmehõive L2: maketeerimisplaat, 100 Hz logija, CSV formaat, esimesed spektrid toore signaaliga, mille vastu jagur ja op-amp võrreldakse.
-* Andmehõive L3: sama loogika, mis kolib tööriistaplaadile.
+* Andmehõive L2: maketeerimisplaat, 100 Hz logija, CSV formaat, esimesed spektrid toore signaaliga, mille vastu op-amp (või jagur) võrreldakse.
+* Andmehõive L3: sama rõhumõõtmise ahel ja pumbajuhtimise loogika, millele lisanduvad klapp, katkestus ja UV LED (tööriista trükkplaadile kolib lahendus integratsiooniprojektis).
 
 **KAARDISTA ISE, lõpus.**
 * Git repo ja tag:

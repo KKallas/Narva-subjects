@@ -42,7 +42,7 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
 
 - [ ] MOSFET lülitab klappi relee asemel. Kaitsediood on peal. Vooluta on süstal endiselt õhu peal.
 - [ ] Lülitamise aeg, lühim tilk ja mähise vool mõõdetud MOSFET-iga, numbrid Labori 3 relee omade kõrval.
-- [ ] Kirje kuju kokku lepitud Nutikate Lahendustega ja kirjas failis `docs/record.md`.
+- [ ] Kirje kuju kokku lepitud ühises repos [KKallas/narva-kirjed](https://github.com/KKallas/narva-kirjed) (lukk 27.11.26, tag `v1`) ja kirjas failis `docs/record.md`.
 - [ ] Üks tsükkel algusest lõpuni ilma inimeseta: tilk plaadile, pilt, mõõtmine, kirje.
 - [ ] Programm mõõdab tilga pildilt ise, ilma et keegi üle vaataks. Kontrollitud kahel moel: Labori 3 üle vaadatud pildid annavad samad numbrid, ja tilgaplaadi kaal on programmi ruumalaga nõus. Erinevus protsentides.
 - [ ] Mudel sobitatud: tilga pindala impulsi, rõhu ja otsiku järgi, vähemalt kaks kuju proovitud, viga kontrolli andmetel protsentides, süstla täidetus proovitud tunnusena.
@@ -58,7 +58,7 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
 ### Sisendid
 
 * Laborist 3: retsept (`recipe.md`), `drops.csv`, `placement.csv`, rõhukõverad, tilgaplaadi ja vahetükkide mudel, mõõtmise programm, relee numbrid, katkestus ja alarm.
-* 3D printimise L3-st: tööriist süstla, lambi ja kaameraga, kolm nihet failis `tool_offsets.md`, prügitops ja otsiku parkimiskoht.
+* 3D printimise L3-st: tööriist süstla, lambi ja kaameraga, neli nihet failis `tool_offsets.md`, prügitops ja otsiku parkimiskoht.
 * 3D printimise L4-st: kui detail laual vahetub, kuupäev — kirjed enne ja pärast ei pruugi olla võrreldavad.
 * Nutikate Lahenduste L4-st: ühine andmebaas, kirje kuju ja töövoo salvestaja, millega robot tsükleid kordab.
 * Õppejõult: MOSFET IRLZ34N, voolu- ja pingeandur INA219, 0,22 Ω 1 W takistid, vaiguga täidetud süstlad, kaal 0,01 g.
@@ -109,9 +109,9 @@ Kolm asja peavad paigas olema. **Paisu takisti** viigu ja paisu vahel piirab voo
 
 IRLZ34N on loogikatasemega: ta avaneb juba madala paisupingega. Aga 3,3 V on tema jaoks ikka piiri lähedal. Mõõda, kui palju pinget jääb MOSFET-i peale, kui klapp on voolu all, ja kui soojaks ta läheb. Kui pinge on suur, ei ole ta täiesti lahti.
 
-Siis samad mõõtmised, mis relee peal. Ostsilloskoobi üks kanal Atomi viigul, teine klapi mähisel. Kui palju aega kulub käsust mähiseni, sisse ja välja? Kas serv põrkab? Mis on nüüd lühim tilk, mida süsteem teha saab — ja kes on nüüd aeglasem, lüliti või klapp ise? Ja üks asi, mida relee ei osanud: **PWM**. Klapp vajab avanemiseks täisvoolu, aga lahti hoidmiseks vähem. Pane pärast avanemist PWM peale ja mõõda, kui palju mähise vool langeb ja kui palju vähem ta soojeneb, ilma et klapp kinni kukuks.
+Siis samad mõõtmised, mis relee peal. Ostsilloskoobi mõlema kanali maaklamber läheb ühisesse maasse (GND): üks kanal Atomi viigul (pais), teine MOSFET-i neelul (*drain* — pinge pöördub mähise suhtes ümber; ära pane teise kanali maaklambrit otse klapi mähisele, muidu lühistad toite või MOSFET-i). Kui palju aega kulub käsust mähiseni, sisse ja välja? Kas serv põrkab? Mis on nüüd lühim tilk, mida süsteem teha saab — ja kes on nüüd aeglasem, lüliti või klapp ise? Ja üks asi, mida relee ei osanud: **PWM**. Klapp vajab avanemiseks täisvoolu, aga lahti hoidmiseks vähem. Pane pärast avanemist PWM peale ja mõõda, kui palju mähise vool langeb ja kui palju vähem ta soojeneb, ilma et klapp kinni kukuks.
 
-**Kus mähise voolu mõõta.** Kui MOSFET PWM-i ajal kinni läheb, ei lõpe mähise vool ära: ta käib edasi ringi mähise ja kaitsedioodi vahel, MOSFET-ist ja maast mööda. Seepärast näitab multimeeter toitejuhtmes toite voolu, mitte mähise oma, ja takisti MOSFET-i ja maa vahel näeb ainult seda osa, mis läheb läbi MOSFET-i. Mähise vool mõõdetakse dioodi silmuse sees, dioodi ja mähise klemmi vahel: seal on kas multimeeter jadamisi, 10 A pesas, või INA219, mis annab Atomile voolu ja pinge numbritena. Voolu kuju ostsilloskoobil annab 0,22 Ω takisti MOSFET-i ja maa vahel. Täisvoolu ajal on see kogu mähise vool, ja klapi avanemine paistab tõusval kõveral väikese lohuna. Ja mähise takistus kasvab soojenedes, nii et pinge ja voolu järgi saad mähise enda temperatuuri, mitte ainult korpuse oma.
+**Kus mähise voolu mõõta.** Kui MOSFET PWM-i ajal kinni läheb, ei lõpe mähise vool ära: ta käib edasi ringi mähise ja kaitsedioodi vahel, MOSFET-ist ja maast mööda. Seepärast näitab multimeeter toitejuhtmes toite voolu, mitte mähise oma, ja takisti MOSFET-i ja maa vahel näeb ainult seda osa, mis läheb läbi MOSFET-i. Mähise täisvool mõõdetakse **kõrgel küljel (high-side)** dioodi silmuse sees: `[+V_klapp + kaitsedioodi katood]` → `INA219 VIN+` → `VIN−` → `mähise + klemm` (või multimeeter 10 A pesas samas kohas — ära kunagi ava/liiguta multimeetrit pinge all, sest katkenud silmus rikub kaitsedioodi kaitse). **Kontrolli klapi toitepinget:** INA219 maksimaalne lubatud pinge on **26 V** (12 V klapiga turvaline; 24 V klapiga ära pane INA219-t madalale lülitatavale neelule, kus pingetipud ületavad 26 V). Voolu kuju ostsilloskoobil annab 0,22 Ω takisti MOSFET-i ja maa vahel. Täisvoolu ajal on see kogu mähise vool, ja klapi avanemine paistab tõusval kõveral väikese lohuna. Ja mähise takistus kasvab soojenedes, nii et pinge ja voolu järgi saad mähise enda temperatuuri — **NB!** PWM-i ajal loeb kõrge külje INA219 ikka täit toitepinget `V_bus`, samas kui keskmine vool on väiksem; arvuta mähise takistus kas lühikese 100 % täiteteguriga (DC) mõõtmishetke ajal või keskmisest mähisepingest `V_avg = D · (V_klapp − V_ds) − (1 − D) · V_diood`, mitte `V_bus / I_avg` järgi.
 
 Kirjuta üles: skeem pildina, takistite väärtused ja miks; pinge MOSFET-i peal ja tema temperatuur; lülitamise ajad ja lühim tilk relee numbrite kõrval; kus ja millega mähise voolu mõõtsid; PWM-i sagedus ja täitetegur, mähise vool ja temperatuur täisvoolu ja PWM-iga.
 
@@ -119,7 +119,7 @@ Kirjuta üles: skeem pildina, takistite väärtused ja miks; pinge MOSFET-i peal
 
 Üks tsükkel on üks kord kõike, mida liin teeb: tilk, mõõtmine, ja klaas edasi. Liimi selles laboris klaasi alla ei panda. Tilgad lähevad tilgaplaadile, ja klaasid käivad ringi: viis klaasi liiguvad sisendist väljundisse, ja kui sisend on tühi, vahetavad hoidikud tarkvaras rollid. Nii jookseb laud sadu tsükleid ilma, et inimene klaase tagasi tõstaks.
 
-Iga tsükkel jätab ühe kirje. Kirje kuju lepivad Andmehõive ja Nutikad Lahendused kokku enne, kui esimene kirje kirjutatakse, ja pärast kaitsmist seda enam ei muudeta: Labor 5 ja teised meeskonnad loevad neid kirjeid.
+Iga tsükkel jätab ühe kirje. Kirje kuju lepivad kõik meeskonnad Nutikate Lahendustega kokku ühises repos [KKallas/narva-kirjed](https://github.com/KKallas/narva-kirjed) enne 27.11.26 (tag `v1`), enne kui esimene kirje kirjutatakse, ja pärast lukustamist seda enam ei muudeta: Labor 5 ja teised meeskonnad loevad neid kirjeid.
 
 ```
 {"cycle": 1287, "team": "A", "t": "2026-11-30T14:02:11", "tip": 0.41, "pressure_kpa": 22.0,
@@ -139,7 +139,7 @@ Seega pead teadma, kui palju sa talle usaldad, ja selleks on kaks võrdlust, mis
 
 **Labori 3 pildid.** Need pildid, mille piirjooned sa Laboris 3 üle vaatasid ja heaks kiitsid, on sinu võrdlus. Lase praegune programm nende peal uuesti käia. Ta peab andma samad numbrid, mis siis. Kui ta annab teised, muutsid sa vahepeal midagi — läve, valgust, kõrgust —, ja pead teadma, mida.
 
-**Kaal.** Kaamera näeb laigu pindala, ja vahetükkide kõrgus teeb sellest ruumala. Kaal näeb massi, ja ta ei tea kaamerast midagi. Kaalu tilgaplaat enne tilku ja pärast, ja jaga tilkade arvuga: see on keskmine tilk grammides. Vaigu tihedus andmelehelt teeb sellest ruumala. Kas see on programmi keskmise ruumalaga nõus? Üks tilk on kaalu jaoks liiga kerge: arvuta, mitu tilka peab plaadil olema, et kaalu 0,01 g samm oleks alla 2 % kogu massist.
+**Kaal.** Automaatsetel tilgaplaatidel klaasi tilkade peale ei panda, nii et lahtise tilga ruumala ei ole lihtsalt `pindala × vahetükkide kõrgus` (see kehtib ainult Labori 3 moodi eralduskilega klaasi ja vahetükkide all kokku surutud tilkade puhul; lahtise kerasegmendi ruumala skaleerub ligikaudu `pindala^(3/2)`). Kaal näeb massi, ja ta ei tea kaamerast midagi. Kaalu tilgaplaat enne tilku ja pärast, ja jaga tilkade arvuga: see on keskmine tilk grammides. Vaigu tihedus andmelehelt teeb sellest ruumala — võrdle seda programmi pindalast saadud kalibreeritud ruumalaga (või Labori 3 vahetükkidega kontrollplaadil `pindala × kõrgus`). Üks tilk on kaalu jaoks liiga kerge: arvuta, mitu tilka peab plaadil (või mitmel plaadil kokku) olema, et kaalu 0,01 g samm oleks alla 2 % kogu massist.
 
 Siis vaata, kus programm eksib: kas servas, kui laik on hägune, kas peegelduse peal, kas siis, kui kaks laiku on liiga lähedal? Ja mis teeb ta pildiga, kus laiku ei ole üldse — kas ta ütleb "tühi" või leiab laigu mürast?
 
@@ -218,7 +218,7 @@ Mõtle näiteks: kas IRLZ34N-e on varuks, kui üks läheb katki; kas kaitsediood
 | Tööfailid — Atomi püsivara MOSFET-i ja PWM-iga, tsükli programm, mõõtmise programm, mudel, tagasiside, `cycles.csv` koos kõverate ja piltidega | 5 p |
 | Analüüs — MOSFET relee kõrval, masina mõõtmine Labori 3 piltide ja kaalu vastu, mudeli viga kontrolli andmetel, kolme moodi võrdlus, seadete jaotus ja märgete päritolu | 5 p |
 | Prototüüp — klapp lülitub MOSFET-iga ja vooluta on süstal õhu peal, tsükkel jookseb inimeseta, tilk jääb mudeli ja tagasisidega sihti, vähemalt 300 kirjet andmebaasis | 5 p |
-| Dokumentatsioon — README, arenduspäevik, `record.md`, skeem, `pump_control.md` uuendatud, `bom.md`, AGENTS.md | 5 p |
+| Dokumentatsioon — README, arenduspäevik, `record.md`, skeem, `bom.md`, AGENTS.md | 5 p |
 | **Kokku** | **20 p** |
 
 ### Kaitsmine
@@ -227,7 +227,7 @@ Link git repole, tag `data-acquisition-lab4`.
 
 Kaitsmine on lihtne suuline 15 minuti jutuajamine. Laud teeb sinu silme all kümme tsüklit, ja kirjed ilmuvad andmebaasi. Näitad ostsilloskoobil MOSFET-i ja relee serva kõrvuti. Näitad kolme moodi graafikut kõrvuti ja ütled, kui suur on mudeli viga andmetel, mida ta ei näinud. Näitad ühte pilti, kus masin mõõtis valesti, ja mida ta sellega tegi. Avad oma arenduspäeviku. Õppejõud küsib umbes viis küsimust selle kohta, kuidas sa selle tegid. Kui esimesel korral ei õnnestu, tuled uuesti.
 
-Repos on kaustas `data-acquisition/lab4/`: `src/` püsivara, tsükli, mõõtmise, mudeli ja tagasiside koodiga, `data/` kaustas `cycles.csv`, kõverad ja pildid, `notebooks/` võrdluste ja graafikutega, `docs/` kaustas skeem, ostsilloskoobi pildid, `record.md`, uuendatud `pump_control.md` ja `bom.md`, `README.md` selle labori kohta, ja `AGENTS.md` uuendatud.
+Repos on kaustas `data-acquisition/lab4/`: `src/` püsivara, tsükli, mõõtmise, mudeli ja tagasiside koodiga, `data/` kaustas `cycles.csv`, kõverad ja pildid, `notebooks/` võrdluste ja graafikutega, `docs/` kaustas skeem, ostsilloskoobi pildid, `record.md` ja `bom.md`, `README.md` selle labori kohta, ja `AGENTS.md` uuendatud.
 
 ### Arenduspäevik
 

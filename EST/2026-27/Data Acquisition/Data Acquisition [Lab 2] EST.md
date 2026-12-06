@@ -12,11 +12,11 @@
 
 Laboris 1 läks andur otse ADC-sse ja vahel ei olnud midagi. See oli meelega. Nüüd on näha, mis sellest välja tuli.
 
-MPX5700AP väljund liigub pumba kogu ulatuses −70 … +110 kPa vahemikus 0,40 … 1,56 V. See on umbes kolmandik ADC vahemikust. Ülejäänud kaks kolmandikku seisavad kasutult, ja üks ADC samm on umbes 125 Pa. Sa ei mõõda halvasti sellepärast, et andur oleks halb — sa mõõdad halvasti sellepärast, et signaal on ADC jaoks liiga väike ja istub valel kõrgusel.
+MPX5700AP väljund liigub pumba kogu ulatuses −70 … +110 kPa vahemikus 0,40 … 1,56 V. See on veidi üle kolmandiku ESP32-S3 ADC vahemikust (~3,1 V). Ülejäänud osa seisab kasutult, ja üks ADC samm on umbes 118 Pa (3,1 V täisskaalal; ~125 Pa, kui eeldada 3,3 V). Sa ei mõõda halvasti sellepärast, et andur oleks halb — sa mõõdad halvasti sellepärast, et signaal on ADC jaoks liiga väike ja istub valel kõrgusel.
 
 See labor ehitab vahele op-ampi (operatsioonvõimendi), mis lahutab nihke maha ja võimendab signaali nii, et ta täidab ADC vahemiku, ja mõõdab ära, mis sellest muutus.
 
-**Miks me võimendame, mitte ei vaheta andurit.** Õige lahendus oleks vale skaala asemel õige skaala: väiksema vahemikuga diferentsiaalandur, mille väljund juba täidab ADC vahemiku. Seda anduri klassi (MPX5100DP) Mouser enam ei müü — tootmine on lõpetatud ja asendust õigeks ajaks ei olnud. Nii et me jääme MPX5700AP juurde ja parandame skaala ahelaga. Nii see päris töös käibki: allikas on selline, nagu ta on, ja puudujääk kaetakse ahelaga. See on ka aus piir — võimendus teeb signaali ADC jaoks suuremaks, aga ei too tagasi infot, mida andur ei mõõtnud. Seda vahet mõõdad selles laboris ise.
+**Miks me võimendame, mitte ei vaheta andurit.** Õige lahendus oleks vale skaala asemel täpsema vahemikuga absoluut- või kahepoolne manomeetriline andur (näiteks ühesuunaline MPX5100DP mõõdab ainult 0–100 kPa ühes suunas ja annab välja kuni 4,7 V, nii et ta ei kata pumba −70 … +110 kPa vahemikku). Sobiva asenduse tellimine võtab aega ja maksab. Nii et me jääme MPX5700AP juurde ja parandame skaala ahelaga. Nii see päris töös käibki: allikas on selline, nagu ta on, ja puudujääk kaetakse ahelaga. See on ka aus piir — võimendus teeb signaali ADC jaoks suuremaks, aga ei too tagasi infot, mida andur ei mõõtnud. Seda vahet mõõdad selles laboris ise.
 
 Kui su meeskond leidis Laboris 1 teise, saadaoleva anduri, on numbrid teised ja võib-olla ka suund teine: andur, mille väljund käib 4,7 V-ni, ei vaja võimendust, vaid jagurit. **Aste tuleb sinu anduri järgi, mitte selle lehe järgi.** Selle lehe numbrid on MPX5700AP omad ja nad on siin näitena.
 
@@ -92,14 +92,14 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
   [https://www.nxp.com/docs/en/data-sheet/MPX5700.pdf](https://www.nxp.com/docs/en/data-sheet/MPX5700.pdf)
 * **Falstad**
   [https://www.falstad.com/circuit/circuitjs.html](https://www.falstad.com/circuit/circuitjs.html)
-* **ESP32 ADC** — vahemik, sumbuvus ja mittelineaarsus ülemises otsas
-  [https://randomnerdtutorials.com/esp32-adc-analog-read-arduino-ide/](https://randomnerdtutorials.com/esp32-adc-analog-read-arduino-ide/)
+* **ESP32-S3 ADC** — vahemik (~3,1 V 11/12 dB sumbuvusel), sumbuvus ja `analogReadMilliVolts()`
+  [https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html)
 * **Kuidas ADC päriselt töötab** — lühike video, kui kvantimissamm on veel hägune mõiste. Vaata enne osa 1, siis on "Pa ühe ADC sammu kohta" lihtsalt aritmeetika.
   [https://www.youtube.com/watch?v=g4BvbAKNQ90](https://www.youtube.com/watch?v=g4BvbAKNQ90)
 * **Kuidas op-amp töötab** — sama sari, sama tase. Vaata enne osa 2, siis ei ole Falstadis kolmnurk lihtsalt kolmnurk.
   [https://www.youtube.com/watch?v=kbVqTMy8HMg](https://www.youtube.com/watch?v=kbVqTMy8HMg)
 * **Op-amp konsultatsioon** — nihke ja skaleerimise ahel, tüüpilised vead, ostsilloskoobi kasutamine. Aeg lepitakse meeskondadega jooksvalt kokku. Tule sinna mõõdetud numbritega: "ei tööta" ei ole küsimus, "arvutasin X V, mõõdan Y V, siin on mõlemad" on.
-  [Ainepassi kontakttunnid](../../Data%20Acquisition/SVNC.00.325_SO%20EST%20v2.md#kontakttundide-ajakava)
+  [Operatsioonvõimendi konsultatsiooni materjal](../../Operatsioonv%C3%B5imendi%20konsultatsioon.md)
 * **scipy.fft ja `scipy.signal.welch`**
   [https://docs.scipy.org/doc/scipy/reference/fft.html](https://docs.scipy.org/doc/scipy/reference/fft.html)
 * **Pingejagur ja võimendus.** Kaks valemit, mille peal kogu see labor seisab. Kirjuta mõlemad oma käega paberile välja, enne kui Falstadi avad. Kui sa neid ise välja kirjutada ei oska, ei oska sa ka öelda, kas Falstad valetab.
@@ -114,7 +114,7 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
 
 Ava Labori 1 CSV ja spekter. Arvuta kolm asja: mitu volti su anduri väljund pumba kogu ulatuses liigub, mitu protsenti see on ADC vahemikust, ja mitu Pa on üks ADC samm.
 
-MPX5700AP näitel. Ülekandefunktsioon on `Vout = 5 · (0,0012858 · P + 0,04)`, kus P on kPa absoluutset. Pumba −70 kPa on 31 kPa absoluutset ja +110 kPa on 211 kPa, ehk väljund liigub 0,40 V-st 1,56 V-ni. Vahemik on 1,16 V. ADC samm on 3,3 V / 4096 ≈ 0,81 mV. Anduri tundlikkus on 5 · 0,0012858 ≈ 6,43 mV/kPa. Üks ADC samm on seega umbes 0,81 / 6,43 ≈ 0,125 kPa ehk 125 Pa.
+MPX5700AP näitel. Ülekandefunktsioon on `Vout = 5 · (0,0012858 · P + 0,04)`, kus P on kPa absoluutset. Pumba −70 kPa on 31 kPa absoluutset ja +110 kPa on 211 kPa, ehk väljund liigub 0,40 V-st 1,56 V-ni. Vahemik on 1,16 V. ESP32-S3 ADC kalibreeritud täisskaala 11/12 dB sumbuvusel on ~3,1 V, seega samm on 3,1 V / 4096 ≈ 0,76 mV (3,3 V puhul ~0,81 mV). Anduri tundlikkus on 5 · 0,0012858 ≈ 6,43 mV/kPa. Üks ADC samm on seega umbes 0,76 / 6,43 ≈ 0,118 kPa ehk ~118 Pa.
 
 Siin on kaks erinevat "raisku läinud" numbrit ja mõlemad on õiged, aga nad ei ole sama asi:
 
@@ -137,11 +137,11 @@ Kirjuta üles: anduri väljundi vahemik voltides; mitu protsenti see on ADC vahe
 
 Kui see ei tööta falstadis ei tööta see ka makett plaadil.
 
-Andur on Falstadis pingeallikas oma vahemikuga. Aste võtab ühe sisendi andurilt ja teise viitepingelt. Väljund peab olema 0,2 V, kui andur on alumises otsas, ja 3,3 V, kui ta on ülemises. Kaks tingimust, kaks võrrandit — takistite väärtused ja viitepinge tulevad sealt, mitte pakkumise teel.
+Andur on Falstadis pingeallikas oma vahemikuga. Kasuta **4 takistiga diferentsiaalvõimendit** (`Vout = (R2/R1) · (Vin − Vref)`): aste võtab ühe sisendi andurilt ja teise viitepingelt (kui teed `Vref` pingejaguriga, arvesta jaguri Thevenini takistusega või puhverda ta teise op-ampi poolega, muidu koormab `R1` jagurit ja rikub nii võimenduse kui ühismüra summutuse). Väljund peab olema 0,2 V, kui andur on alumises otsas, ja 3,3 V, kui ta on ülemises. Kaks tingimust, kaks võrrandit — takistite väärtused ja viitepinge tulevad sealt, mitte pakkumise teel.
 
-Pane tähele, et viitepinge ei ole täpselt anduri alumine ots. Ta on sellest nii palju allpool, et väljund maanduks 0,2 V peale, mitte nulli. Kui sa selle vahe ära unustad, on kogu kõver paigast ära.
+Pane tähele, et diferentsiaalvõimendis ei ole viitepinge täpselt anduri alumine ots. Ta on sellest nii palju allpool (`Vref = Vin_min − Vout_min / G`), et väljund maanduks 0,2 V peale, mitte nulli. Kui sa selle vahe ära unustad, on kogu kõver paigast ära.
 
-Siis tee üks asi, mis ütleb, miks siin üldse op-amp on. Pane müraallikas mõlema sisendi ühisesse maasse ja vaata, mis väljundis juhtub. Siis pane sama müraallikas ainult ühte sisendisse ja vaata uuesti. Esimesel juhul kaob ta suures osas ära, teisel juhul läheb ta võimendatult läbi. Kirjuta üles, mitu korda vahe oli.
+Siis tee üks asi, mis ütleb, miks siin üldse diferentsiaalvõimendi on. Pane müraallikas järjestikku mõlema sisendi (anduri ja `Vref`) ühisesse sisendmaasse (op-ampi väljundmaa suhtes) ja muuda ühte takistit 1 % võrra (päris 1 % takisti tolerants — ideaalselt võrdsete takistitega on Falstadi väljundmüra täpselt 0 V). Siis pane sama müraallikas ainult ühte sisendisse ja vaata uuesti. Esimesel juhul kaob ta suures osas ära, teisel juhul läheb ta võimendatult läbi. Kirjuta üles, mitu korda vahe oli.
 
 Siis maketeerimisplaadile. Toide 5 V — ja mõõda see toide multimeetriga ka päriselt ära ning kirjuta üles. USB "5 V" ei ole alati 5,00 V. Seda numbrit läheb sul osas 3 vaja.
 
@@ -161,15 +161,15 @@ Nüüd, kui numbrid on paberil, tuleb seletus. Kolm põhjust, miks su op-amp ei 
 
 **Alumine ots.** Sama asi teises otsas, aga kavalam. Andmeleht ütleb, et väljund jõuab maast paari millivoldi kaugusele, ja see on tõsi — *küllastuses*. Lineaarses töös mitte. LM358 väljundaste on kõige viimases paarisajas millivoltis kõige halvem: allatõmme on nõrk ja juhtimine läheb seal ühelt transistorilt teisele üle. Sinu 0,2 V on täpselt selle sees. Väljund näitab mingit numbrit, aga see number ei ole enam anduriga sirges suhtes. See on hullem viga kui lame tipp, sest ta ei näe katki välja.
 
-**Ja ADC ise.** ESP32 ADC on mittelineaarne mõlemas otsas — all umbes 0,1 V kandis, ülal juba enne 3,3 V. Isegi ideaalse op-ampiga ei tasuks päris otstesse sihtida.
+**Ja ADC ise.** ESP32-S3 ADC kalibreeritud lagi on ~3,1 V ja ta on mittelineaarne mõlemas otsas — all umbes 0,1 V kandis, ülal juba ~2,9–3,0 V juures. Ka LM358N halvimal juhul (4,75 V USB toitel `Vcc − 2,0 V ≈ 2,75 V`) ei ulatu 3,0 V-ni. Isegi ideaalse op-ampiga ei tasuks päris otstesse sihtida.
 
 **Miks Falstad seda ei näidanud.** Falstadi op-amp on ideaalne mudel. Ta saturub railide vastu ja rohkem ta sulle ei ütle. Ristumismoonutust, nõrka allatõmmet ja tegelikku toitepinget seal ei ole. Simulatsioon ei valetanud — ta lihtsalt ei tea seda, mida sa talle ei öelnud. Kirjuta see lause arenduspäevikusse; ta kehtib iga simulatsiooni kohta, mille sa selles õppekavas veel teed.
 
-Nüüd arvuta uuesti. Uued sihid: **0,3 V alumises otsas ja 3,0 V ülemises**, ehk 2,7 V ulatust. MPX5700AP puhul võimendus 2,7 / 1,16 ≈ 2,3. Viitepinge tuleb samamoodi nagu enne, ainult 0,3 V jaoks. Kui su toide mõõtes oli oluliselt alla 5 V, arvuta ülemine siht selle pealt, mitte sildi pealt.
+Nüüd arvuta uuesti. Uued sihid: **0,3 V alumises otsas ja 2,7 V ülemises**, ehk 2,4 V ulatust (jääb varuga alla nii ESP32-S3 ~3,1 V lineaarsuse piiri kui ka LM358N ülemise lae 4,75 V USB toitel). MPX5700AP puhul võimendus 2,4 / 1,16 ≈ 2,1. Viitepinge tuleb samamoodi nagu enne, ainult 0,3 V jaoks. Kui su toide mõõtes oli oluliselt alla 5 V, arvuta ülemine siht selle pealt, mitte sildi pealt.
 
 Kui see osa jääb segaseks, ära jää üksi nokitsema: op-amp konsultatsioon on täpselt selle jaoks ja osa 2 mõõtmised on parim asi, mis sul sinna kaasa võtta on. Aeg lepitakse kokku siis, kui meeskond selleni jõuab.
 
-Sa kaotad sellega 18% ADC vahemikust. Võidad selle, et mõlemas otsas on mõõtmine ikka veel lineaarne. Lame või kõver ots ei ole mõõtmine — ta on null infot ja vale number pealekauba. 18% on selle eest odav hind.
+Sa kasutad sellega ~77 % ESP32-S3 ADC 3,1 V vahemikust (kaotad ~23 %). Võidad selle, et mõlemas otsas on mõõtmine ikka veel lineaarne. Lame või kõver ots ei ole mõõtmine — ta on null infot ja vale number pealekauba. Veerand vahemikust on selle eest odav hind.
 
 Vaheta takistid, mõõda needsamad kolm rõhku uuesti ja pane numbrid vanade kõrvale. Nüüd peab mõõdetu arvutatuga kokku minema kõigis kolmes punktis. Kui ei lähe, on midagi muud viltu — otsi see üles enne, kui edasi lähed. Osa 4 logib parandatud op-ampi, mitte esimese.
 

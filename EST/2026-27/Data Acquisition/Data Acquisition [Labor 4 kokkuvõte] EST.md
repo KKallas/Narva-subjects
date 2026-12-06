@@ -10,7 +10,7 @@ Selles laboris teeb masin kolm asja ise. **Mõõdab**: programm loeb tilga pildi
 
 Ja relee läheb välja. Tema asemele tuleb **MOSFET**, ja samad numbrid mõõdetakse uuesti tema peal.
 
-Kirje kuju on ühine Nutikate Lahenduste Labor 4 andmebaasiga. Lepi nendega kokku enne, kui esimene kirje kirjutatakse.
+Kirje kuju on ühine Nutikate Lahenduste Labor 4 andmebaasiga ja lepitakse kokku ühises repos [KKallas/narva-kirjed](https://github.com/KKallas/narva-kirjed) enne 27.11.26 (tag `v1`), enne kui esimene kirje kirjutatakse.
 
 Viis osa:
 
@@ -39,7 +39,7 @@ Tellimus läheb välja 27.11.26 ja jõuab kohale enne kaitsmist. Valmis nimekirj
 **Ainult git repositooriumi link, tag `data-acquisition-lab4`.** Kaustas `data-acquisition/lab4/` peab olema:
 - `src/` püsivara, tsükli, mõõtmise, mudeli ja tagasiside koodiga
 - `data/` kaustas `cycles.csv`, kõverad ja pildid, `notebooks/` võrdluste ja graafikutega
-- `docs/`: skeem, ostsilloskoobi pildid, `record.md`, uuendatud `pump_control.md`, `bom.md`
+- `docs/`: skeem, ostsilloskoobi pildid, `record.md`, `bom.md`
 - Täidetud `README.md` koos arenduspäevikuga
 - `AGENTS.md` uuendatud
 
@@ -52,7 +52,7 @@ Kaitsmine on lihtne suuline 15 minuti jutuajamine. Laud teeb sinu silme all küm
 | Tööfailid — Atomi püsivara MOSFET-i ja PWM-iga, tsükli programm, mõõtmise programm, mudel, tagasiside, `cycles.csv` koos kõverate ja piltidega | 5 p |
 | Analüüs — MOSFET relee kõrval, masina mõõtmine Labori 3 piltide ja kaalu vastu, mudeli viga kontrolli andmetel, kolme moodi võrdlus, seadete jaotus ja märgete päritolu | 5 p |
 | Prototüüp — klapp lülitub MOSFET-iga ja vooluta on süstal õhu peal, tsükkel jookseb inimeseta, tilk jääb mudeli ja tagasisidega sihti, vähemalt 300 kirjet andmebaasis | 5 p |
-| Dokumentatsioon — README, arenduspäevik, `record.md`, skeem, `pump_control.md` uuendatud, `bom.md`, AGENTS.md | 5 p |
+| Dokumentatsioon — README, arenduspäevik, `record.md`, skeem, `bom.md`, AGENTS.md | 5 p |
 | **Kokku** | **20 p** |
 
 ### Täielik tööleht

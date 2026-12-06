@@ -33,8 +33,8 @@ Tellimus läheb välja 06.11.26 ja jõuab kohale enne kaitsmist. Valmis nimekirj
 ### Kaitsmiseks on vaja
 
 **Ainult git repositooriumi link, tag `data-acquisition-lab3`.** Kaustas `data-acquisition/lab3/` peab olema:
-- `src/` püsivara ja logijaga, `data/` kaustas `drops.csv`, `placement.csv`, kõverad ja tilgaplaatide pildid, `notebooks/` tilkade, muutumise kiiruse ja spektritega
-- `docs/`: skeemi foto, ostsilloskoobi pildid, Falstadi eksport, `recipe.md`, `latency.csv`, uuendatud `pump_control.md`, `bom.md`
+- `src/` püsivara ja logijaga, `data/` kaustas `drops.csv`, `placement.csv`, kõverad ja tilgaplaatide pildid, tilgaplaadi lähtefail ja STL, ekraanipoole mudeli lähtefail ja STL, `notebooks/` tilkade, muutumise kiiruse ja spektritega
+- `docs/`: skeemi foto, ostsilloskoobi pildid, Falstadi eksport, `recipe.md`, `latency.csv`, `bom.md`
 - Täidetud `README.md` koos arenduspäevikuga
 - `AGENTS.md` uuendatud
 
@@ -47,7 +47,7 @@ Kaitsmine on lihtne suuline 15 minuti jutuajamine. Teed ühe tilga retsepti jär
 | Tööfailid — Atomi püsivara taimeri, katkestuse ja alarmi lukuga, logija, `drops.csv` koos kõveratega, analüüsi märkmik | 5 p |
 | Analüüs — impulss käsu ja mõõdetu kõrval, tilga suurus impulsi vastu hajuvusega, toores ja filtreeritud muutumise kiirus spektritega, filtri viivitus, reageerimise aeg katkestusega ja ilma | 5 p |
 | Prototüüp — klapp vooluta laseb süstla õhku, tilk retsepti järgi hoiab klaasi ja ei jõua servani, kinnine otsik ja tühi süstal annavad alarmi, tavaline tilk ei anna | 5 p |
-| Dokumentatsioon — README, arenduspäevik, `recipe.md`, `latency.csv`, Falstadi eksport, `pump_control.md` uuendatud, `bom.md`, AGENTS.md | 5 p |
+| Dokumentatsioon — README, arenduspäevik, `recipe.md`, `latency.csv`, Falstadi eksport, `bom.md`, AGENTS.md | 5 p |
 | **Kokku** | **20 p** |
 
 ### Täielik tööleht
