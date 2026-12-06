@@ -19,11 +19,11 @@ Teid on kaks ja nad jäävad lahku:
 
 Selleks on vaja kahte asja, mida seni ei olnud.
 
-**Ruuter.** Seni oli su sülearvuti käsitsi pandud aadressiga otse roboti küljes ja Atom labori WiFi-s. See töötas, sest seadmeid oli kaks. Nüüd on neid viis — robot, jaam, Atom, kaameramoodul, telefon — ja nad peavad olema ühes võrgus, mille plaan on sinu oma. Ruuter on seade, kus alamvõrk, aadresside jagamine, NAT, tulemüür ja ruutimistabel päriselt elavad. Neid mõisteid ei saa õppida ära lugedes; neid saab õppida ühe karbi peal, mille sa ise valesti seadistad ja siis korda teed.
+**Ruuter.** Seni oli su sülearvuti käsitsi pandud aadressiga otse roboti küljes ja Atom labori WiFi-s. See töötas, sest seadmeid oli kaks. Nüüd on kohalikus võrgus neli seadet — robot, jaam, Atom ja kaameramoodul (ning telefon liitub kaugelt üle VPN-i) — ja nad peavad olema ühes võrgus, mille plaan on sinu oma. Ruuter on seade, kus alamvõrk, aadresside jagamine, NAT, tulemüür ja ruutimistabel päriselt elavad. Neid mõisteid ei saa õppida ära lugedes; neid saab õppida ühe karbi peal, mille sa ise valesti seadistad ja siis korda teed.
 
 **VPN.** Tunnel sinu ruuteri ja dropleti vahel. Asümmeetria on sama, mis Laboris 2: labori võrku sisse ei saa, välja saab. Seega võtab ruuter ise dropletiga ühendust ja hoiab tunnelit üleval. Telefon on tunneli teine osaline. Droplet on ainus aadress, mida mõlemad teavad.
 
-Ja kui robot on kaugelt kättesaadav, muutub ohutus teistsuguseks, kui ta seni oli. Seni oli robot ruumis, kus sa ise olid. Nüüd ta enam ei ole.
+Ja kui robot on kaugelt **otse** juhitav (mitte ainult valmis tööde järjekorrana nagu Labori 2 postkontoris), muutub ohutus veel rangemaks: iga üksik liigutus käib läbi võrgu.
 
 Labori 1 lubadus kehtib edasi. Andmehõive Labor 3 paneb Atomi külge solenoidklapi ja UV LED-i. Mõlemad saavad Atomi lehele oma seaded ja testinupu.
 
@@ -96,15 +96,13 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
 * **Kuidas droplet turvaliselt seadistada**
   [https://www.youtube.com/watch?v=L8e_eAm4fFM](https://www.youtube.com/watch?v=L8e_eAm4fFM)
 * **Alamvõrk ja mask**
-  (link puudu — YouTube: "subnet mask explained")
+  [https://en.wikipedia.org/wiki/Subnet](https://en.wikipedia.org/wiki/Subnet)
 * **NAT**
-  (link puudu — YouTube: "NAT explained network address translation")
+  [https://en.wikipedia.org/wiki/Network_address_translation](https://en.wikipedia.org/wiki/Network_address_translation)
 * **Ruutimistabel**
-  (link puudu — YouTube: "routing table explained default gateway")
-* **WireGuard ruuteris**
-  (link puudu — sõltub ruuteri mudelist)
+  [https://en.wikipedia.org/wiki/Routing_table](https://en.wikipedia.org/wiki/Routing_table)
+* **WireGuard ruuteris** — vaata oma ruuteri tootja juhendist WireGuard kliendi seadistust
 * **VPN konsultatsioon** — WireGuard samm-sammult, võtmepaari loogika, töö NAT-i taga, tunneli kontroll. Aeg lepitakse meeskondadega jooksvalt kokku. Tule sinna oma aadressiplaaniga.
-  [Ainepassi kontakttunnid](../../Smart%20Solutions/SVNC.00.321_SO%20EST%20v2.md#kontakttundide-ajakava)
 
 *Lisa siia oma allikaid ja kasulikku infot, mis aitaks sul projektist aru saada ka aastaid hiljem, kui selle uuesti lahti teed.*
 
@@ -153,7 +151,7 @@ Droplet on kindel punkt: tal on avalik aadress ja tema kuulab. Ruuter võtab ise
 
 Kõige tähtsam seadistus on see, **millised aadressid kumbki pool tunnelisse saadab ja tunnelist vastu võtab.** See on korraga marsruut ja luba. Liiga kitsas, ja pakett ei leia teed. Liiga lai, ja sa lasid dropleti kaudu oma võrku rohkem, kui tahtsid. Otsusta teadlikult: kas telefon peab pääsema jaamani? Robotini otse? Atomini? Iga "jah" kohta põhjus.
 
-Kui su ruuter WireGuardi ei oska, lõpeb tunnel jaamas. Kirjuta üles, kummas ta lõpeb ja mida see muudab: kui tunnel on jaamas, siis kes veel peale jaama on kaugelt kättesaadav?
+Kui su ruuter WireGuardi ei oska, lõpeb tunnel jaamas (pane tähele: 48 tunni logi ja taaskäivituse test eeldavad siis, et jaam on kogu selle aja toite all ega lähe unerežiimi). Kirjuta üles, kummas ta lõpeb ja mida see muudab: kui tunnel on jaamas, siis kes veel peale jaama on kaugelt kättesaadav?
 
 Kaks testi, mida ei saa võltsida.
 
@@ -174,7 +172,7 @@ Nüüd, kui tee on olemas, mõõda, mida see maksab.
 
 Siis kaamerad. Labori 2 numbrid on sul labori võrgus mõõdetud. Mõõda samad kolm asja — viide, kaadreid sekundis, ribalaius — läbi tunneli, mobiilse andmesidega. Kaamerad ja juhtimine käivad nüüd ühe ja sama kitsa toru kaudu. Kui juhtimine jäi kaamerate pärast aeglaseks, on sul samad valikud, mis Laboris 2, ainult et nüüd on nad päris: väiksem pilt, vähem kaadreid, üks kaamera korraga.
 
-Ja siis kõige tähtsam osa selles laboris. **Ühendus katkeb keset liigutust.** See juhtub, ja mitte harva — mobiilne andmeside kaob, tunnel jookseb kokku, droplet käib ümber. Laboris 1 on sul see reegel väiksemalt juba olemas: kui rida ei tule 500 ms jooksul, pump seisab. Nüüd on sama küsimus roboti kohta, ja vastus ei ole sama, mis Laboris 2. Postkontori kaudu tellitud töö tehti lõpuni, sest robotil oli kõik käes. Otsejuhtimisel ei ole: järgmine käsk on alles teel, ja inimene, kes pidi "stopp" vajutama, ei saa seda enam teha.
+Ja siis kõige tähtsam osa selles laboris. **Ühendus katkeb keset liigutust.** See juhtub, ja mitte harva — mobiilne andmeside kaob, tunnel jookseb kokku, droplet käib ümber. Andmehõive Laboris 1 on sul see reegel väiksemalt juba olemas: kui rida ei tule 500 ms jooksul, pump seisab. Nüüd on sama küsimus roboti kohta, ja vastus ei ole sama, mis Laboris 2. Postkontori kaudu tellitud töö tehti lõpuni, sest robotil oli kõik käes. Otsejuhtimisel ei ole: järgmine käsk on alles teel, ja inimene, kes pidi "stopp" vajutama, ei saa seda enam teha.
 
 Otsusta, mis juhtub. Tee see ära. Ja lülita siis telefonis tunnel välja keset liigutust, et näha, kas see päriselt nii läks. Kolm korda, sest esimene kord võib vedada.
 
@@ -200,7 +198,7 @@ Kirjuta üles: Atomi lehe seadete ja testide nimekiri failis `docs/atom_page.md`
 * **Robot, mille juurde saab internetist, saab liikuma panna keegi, keda ruumis ei ole.** Enne, kui tunnel esimest korda püsti läheb, võtate Labori 2 ohutuskokkuleppe lahti ja kirjutate juurde: kes tohib tunneli kaudu otse juhtida, ja mida ta peab enne seda tegema. Otsetee lubab rohkem kui postkontor — iga liigutust, mitte ainult tööd nimekirjast.
 * **Hädastopp on roboti alusel.** Kodus seda nuppu ei ole. Seega: kaugelt ei jooksutata midagi, mille ajal ruumis ei ole inimest, kes hädastoppi ulatub. Kui ruumis ei ole kedagi, on robot välja lülitatud, mitte ainult keelatud.
 * **Kaamera ei ole mugavus, vaid ohutusvahend.** Kui laua kaamera pilti ei tule, ei käsutata. Tööriista kaamera üksi ei loe: ta ei näe, kuhu käsi liigub.
-* Üks ohutusseade selles ruumis töötab ka siis, kui kedagi kohal ei ole, ja tasub teada, milline. MG400 seisab kaldseinaga aluses: kui robot millegi vastu läheb, ronib ta alusest välja ja jääb seisma. Tarkvara seda ei tee ja internet seda ei takista. Aga tagasi alusesse paneb ta ainult inimene — ehk kaugelt sa pärast seda enam midagi käima ei pane. Kirjuta üles, kuidas sa kaugelt aru saad, et see juhtus: mille pealt sa seda lehel või kaameras näed.
+* **Kokkupõrke tuvastus ja kaldseinaga alus.** MG400 enda kontrolleril on kokkupõrke tuvastus (~12 N), mis peatab käe ja paneb roboti veaseisundisse (kuni keegi vea maha võtab). Kaldseinaga 3D-prinditud PLA alus on **passiivne** mehaaniline pesa ilma elektrilise blokeerimislülitita: kui alus paigast nihkub, ei lülita alus ise robotit välja ega keela kaugkäske — selle peab tuvastama kontrolleri häire või laua kaamera, ja paika paneb roboti tagasi inimene. Kirjuta üles, kuidas sa kaugelt aru saad, et kokkupõrge või nihkumine juhtus: mille pealt sa seda lehel või kaameras näed.
 * **Tunneli võti on ruumi võti.** Privaatne võti ei lähe reposse ega vestlusse. Kui telefon kaob, võetakse tema võti dropletist maha samal päeval.
 * **Ühenduse katkemine keset liigutust on läbi mängitud enne, kui robot kaugelt esimest korda liigub.** Mitte pärast.
 * **UV LED-i ei lülitata kaugelt.** 405 nm valgus ja silmad: testinuppu vajutab inimene, kes on ruumis, kellel on kaitseprillid ees ja kes näeb, kuhu lamp on suunatud. Valgustamine käib katte all, nii et valgus välja ei paista. 405 nm paistab silmale palju tuhmim, kui ta on, nii et põlevat LED-i on kerge alahinnata. LED kustub alati ise.

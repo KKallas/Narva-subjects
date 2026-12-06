@@ -103,8 +103,9 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
   [https://letsencrypt.org/](https://letsencrypt.org/)
 * **Flask**
   [https://www.youtube.com/watch?v=mqhxxeeTbu0&list=PLzMcBGfZo4-n4vJJybUVV3Un_NFS5EOgX](https://www.youtube.com/watch?v=mqhxxeeTbu0&list=PLzMcBGfZo4-n4vJJybUVV3Un_NFS5EOgX)
-* **HTTPS ja Flask**
-  [https://www.youtube.com/watch?v=VqnSenJAheU](https://www.youtube.com/watch?v=VqnSenJAheU)
+* **Caddy automaatne HTTPS ja pöördproksi Flaskile** (kasuta Caddy + Let's Encrypt sertifikaati, mitte iseallkirjastatud Flaski sertifikaati — muidu ei läbi ESP32 TLS-kontrolli)
+  [https://caddyserver.com/docs/automatic-https](https://caddyserver.com/docs/automatic-https)
+  [https://caddyserver.com/docs/quick-starts/reverse-proxy](https://caddyserver.com/docs/quick-starts/reverse-proxy)
 * **ESP32 kui klient** — kuidas ESP32 ise serverile päringu teeb, GET ja POST
   [https://randomnerdtutorials.com/esp32-http-get-post-arduino/](https://randomnerdtutorials.com/esp32-http-get-post-arduino/)
 * **Flask ja voogedastus** — kuidas üks marsruut saadab pilti lõputult, ühe vastuse sees
@@ -178,7 +179,7 @@ Dropletisse tuleb tavaline veebiserver. Tal on kaks külastajat ja kumbki tuleb 
 ```
 kasutaja → server:   {"job":"letter","arg":"K"}
 Atom → server:       {"device":"team-2-atom","robot":"ready","p":-52.3}
-server → Atom:       {"msg":17,"job":"letter","arg":"K","left":"14:02:10"}     või     {"msg":null}
+server → Atom:       {"msg":17,"job":"letter","arg":"K","created_at":"2026-10-20T14:02:10Z","age_s":4}     või     {"msg":null}
 Atom → jaam:         sama kanal, mis Laboris 1
 Atom → server:       {"msg":17,"result":"done"}     või     {"msg":17,"result":"refused","why":"robot not enabled"}
 ```
@@ -196,7 +197,7 @@ Neli asja ei ole vabatahtlikud.
 
 **Sõnum on töö nimekirjast, mitte liigutus.** Postkontori kaudu ei saadeta koordinaate ega "liigu 10 mm vasakule". Kasutaja ei näe robotit ja tema sõnum jõuab kohale sekundeid hiljem; sellise viivitusega pimesi juhtida ei saa. Saab tellida töö, mille jaam oskab algusest lõpuni ise teha. Kõik muu lükatakse tagasi, ja vastus ütleb, miks.
 
-**Sõnum aegub.** Kiri, mis jäeti postkontorisse eile õhtul, ei tohi täna hommikul robotit liikuma panna, kui keegi Atomi sisse lülitab. Otsusta, kui vana sõnum on veel kehtiv, ja mis vanaga juhtub. Proovi läbi: jäta sõnum, kui Atom on vooluta, oota üle piiri, lülita Atom sisse.
+**Sõnum aegub.** Kiri, mis jäeti postkontorisse eile õhtul, ei tohi täna hommikul robotit liikuma panna, kui keegi Atomi sisse lülitab. Kuna AtomS3-l ei ole patareiga reaalajakella (RTC), aegub sõnum kas serveri poolel (server ei anna vanemat sõnumit välja või saadab `age_s`) või täis kuupäeva + kellaaja (ISO-8601 / Unix epoch) ja NTP sünkrooni abil — ainult kellaajast (`14:02:10`) ei piisa eilse eristamiseks. Otsusta, kui vana sõnum on veel kehtiv, ja mis vanaga juhtub. Proovi läbi: jäta sõnum, kui Atom on vooluta, oota üle piiri, lülita Atom sisse.
 
 **Atom tõendab, kes ta on.** Server on avalik, ja igaüks, kes aadressi teab, võib öelda "mina olen robot" ja sõnumid ära viia. Atom saab võtme, mille ta iga kord kaasa annab. Võti elab Atomi lehe seadetes, mitte repos. HTTPS kehtib ka Atomi kohta: ta peab teadma, et räägib õige serveriga, mitte esimesega, kes vastab. Ja kasutaja leht on parooli taga, sest see leht paneb roboti liikuma.
 
@@ -206,7 +207,7 @@ Siis mõõda. 30 sõnumit, iga kohta aeg kasutaja vajutusest roboti esimese liig
 
 Siis kaks katkestust, ja nad on erinevad.
 
-**Ühendus kaob keset tööd.** Lülita ruuteri WiFi välja või tõmba dropleti kaabel, kui robot juba joonistab. Robot peab töö lõpuni tegema: kõik, mida ta vajab, on tal käes, ja pooleli jäänud täht ei ole ohutum kui valmis täht. Vastus ootab Atomis ja läheb teele, kui ühendus tagasi tuleb. Kolm korda, sest esimene kord võib vedada.
+**Ühendus kaob keset tööd.** Peata postkontori teenus dropletis (või katkesta Atomi ühendus labori WiFi-ga), kui robot juba joonistab. Robot peab töö lõpuni tegema: kõik, mida ta vajab, on tal käes, ja pooleli jäänud täht ei ole ohutum kui valmis täht. Vastus ootab Atomis ja läheb teele, kui ühendus tagasi tuleb. Kolm korda, sest esimene kord võib vedada.
 
 **Atom jääb vait.** WiFi kukub, keegi tõmbab kaabli välja. Postkontor ei saa sellest teada — keegi ei ütle talle. Ta saab ainult märgata, et keegi ei käi enam postil. Otsusta, kui kaua on "liiga kaua", ja mida kasutaja siis lehel näeb. Leht, mis võtab sõnumi vastu ja vaikib, kuigi robot ei ole kümme minutit kohal käinud, valetab. Tõmba Atom vooluta ja vaata, kas leht läks ausaks.
 
@@ -218,7 +219,7 @@ Kaameraid on kaks ja neil on eri töö.
 
 **Laua kaamera** on tavaline USB veebikaamera, UHD, posti otsas robotist kõrgemal. Ta käib USB-ga jaama külge. Kaadris on kogu laud: ruudustik servast servani, robot ja kõik hoidikud. Tema vastab küsimusele "mis seal päriselt juhtus" — kus käsi on, milline hoidik on tühi, kas midagi kukkus.
 
-**Tööriista kaamera** on ESP32 kaameramoodul iminapa kõrval. Ta liigub käega kaasa ja näeb ainult otsikut ja seda, mis otse selle all on. Tema vastab küsimusele, millele laua kaamera ei vasta: kas napp on detaili keskel või serva peal. Ta ei ole USB-ga jaama küljes, vaid on omaette väike arvuti WiFi-s, nagu Atom. Vii ta samasse aadressiplaani, kuhu Atom Laboris 1 läks.
+**Tööriista kaamera** on ESP32 kaameramoodul iminapa kõrval. Ta liigub käega kaasa ja näeb ainult otsikut ja seda, mis otse selle all on. Tema vastab küsimusele, millele laua kaamera ei vasta: kas napp on detaili keskel või serva peal. Ta ei ole USB-ga jaama küljes, vaid on omaette väike arvuti WiFi-s, nagu Atom. Vii ta samasse labori WiFi võrku ja aadressiplaani, kus Atom ja jaam Laboris 2 on.
 
 Mõlemad pildid tulevad jaama lehele kõrvuti. Jaama leht on labori võrgus ja sinna jäävad ka pildid: dropletisse kaamerapilti selles laboris ei saadeta. Tööriista kaamera oskab oma pilti ise välja anda, ja just seepärast on lihtne ta kogemata lahti jätta. Pildi toob jaam. Kaamera, mis on lahti kõigile, on kaamera sinu klassiruumis, mis on lahti kõigile.
 

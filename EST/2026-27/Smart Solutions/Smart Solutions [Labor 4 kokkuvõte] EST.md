@@ -14,11 +14,11 @@ Vastuvõtukatse on lihtne: **teine meeskond salvestab sinu jaamas töötava tö�
 
 Kuus osa:
 
-**1. Kirje kuju** — Andmehõive Labor 4 ütleb, mis väljad nende tsükkel annab, ja sinu töö on teha neist kuju, mis kehtib kõigile meeskondadele. Igal väljal on nimi, ühik ja päritolu, ja tsükli number on unikaalne. Kõige tähtsam otsus on, mis on **silt** (mille järgi otsitakse) ja mis on **väli** (mida mõõdetakse). Tulemus: `docs/record.md`, kuupäev, millal kuju lukku pandi, ja kes allkirjastas.
+**1. Kirje kuju** — Andmehõive Labor 4 ütleb, mis väljad nende tsükkel annab, ja sinu töö on leppida kõigi meeskondadega kokku ühine kuju repos [KKallas/narva-kirjed](https://github.com/KKallas/narva-kirjed) (PR-ide ja heakskiitudega, lukku 27.11.26 tagiga `v1`). Igal väljal on nimi, ühik ja päritolu, ja `(meeskond, tsükli number)` on unikaalne. Kõige tähtsam otsus on, mis on **silt** (mille järgi otsitakse) ja mis on **väli** (mida mõõdetakse). Tulemus: `docs/record.md` viitega tagile `v1` ning sinu meeskonna issue'd ja PR-id.
 
 **2. Tee andmebaasi** — jaam saadab kirje MQTT kaudu, vahendaja ja andmebaas on dropletis ja kuulavad ainult tunnelis. Igal meeskonnal on oma kasutaja ja ta tohib kirjutada ainult oma teemasse. Rõhunäidule ja tsükli kirjele valitakse eri teenustase, põhjusega. Tulemus: skeem jaamast andmebaasini, seadistus ilma paroolideta, ja loendus 500 kirje kohta: mitu saadeti, mitu jõudis, mitu oli topelt.
 
-**3. Kui ühendus kaob** — kirje ei kao jaamast enne, kui droplet on öelnud, et sai, ja andmebaas viskab topelt välja tsükli numbri järgi. Atom kirjutab tsükli lõpu välkmällu enne, kui ta saadetakse. Kaks katset: tunnel maha kümneks minutiks keset jooksu, ja Atom vooluta keset tsüklit. Tulemus: puhvri töö samm-sammult ja mõlema katse loendused.
+**3. Kui ühendus kaob** — kirje ei kao jaamast enne, kui droplet on öelnud, et sai, ja topeltkirjed visatakse välja `(meeskond, tsükli number)` / algse ajatempli järgi. Atom kirjutab tsükli lõpu välkmällu enne, kui ta saadetakse. Kaks katset: tunnel maha kümneks minutiks keset jooksu, ja Atomi välkmälu puhvri katse voolukatkestusega (jaam korraks lahti, et lõpetatud kirje jääks välkmällu ootele, siis Atom vooluta). Tulemus: puhvri töö samm-sammult ja mõlema katse loendused.
 
 **4. Töövoo salvestaja** — punkt, tegevus (napp sisse, napp välja, doseeri, kõvenda, puhu, oota), salvesta, mängi. Enne mängimist kontrollib salvestaja ise, kas iga punkt on roboti ulatuses ja kas ükski tegevus ei ole ohutuse piirist üle. Üks töövoog mängitakse läbi 20 korda järjest. Tulemus: `docs/workflow.md`, töövood failidena kaustas `workflows/`, ja 20 korduse tulemus.
 
