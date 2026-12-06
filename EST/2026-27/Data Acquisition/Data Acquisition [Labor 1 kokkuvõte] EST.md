@@ -10,7 +10,7 @@ Viis osa:
 
 **1. Mida tellida** — esimene asi, enne ehitamist: käi labor läbi, vaata, mis riiulil on ja mis puudu. Andurikandidaadid andmelehe numbritega, otsus numbritega. Tulemus: `docs/sensor_choice.md` ja tellimus Mouseri koodidena `docs/bom.md`, 22.09-ks.
 
-**2. Andur ja esimene signaal** — MPX5700AP maketeerimisplaadil otse ADC-sse, vahel ei ole midagi; jagur ja op-amp tulevad Laboris 2 ja neid võrreldakse selle toore signaaliga. Atom näitab kPa, Python kirjutab CSV 100 Hz. Falstadis andur → ADC koos müraallikaga. Tulemus: Pa ühe ADC sammu kohta, müra LSB-des, spektri tipud nimedega.
+**2. Andur ja esimene signaal** — MPX5700AP maketeerimisplaadil otse ADC-sse, vahel ei ole midagi; op-amp tuleb Laboris 2 ja seda võrreldakse selle toore signaaliga. Atom näitab kPa, Python kirjutab CSV 100 Hz. Falstadis andur → ADC koos müraallikaga. Tulemus: Pa ühe ADC sammu kohta, müra LSB-des, spektri tipud nimedega.
 
 **3. Tark kast** — T-liitmik tehase targa kasti torusse, logi viis minutit. Tulemus: välja- ja sisselülitusrõhk, tööaeg, seisuaeg, käivitusi minutis. Need on sinu kasti sihtmärk.
 

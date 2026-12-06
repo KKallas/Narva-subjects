@@ -106,9 +106,9 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
 * **Kuidas op-amp töötab** — komparaator on sama kolmnurk ilma tagasisideta
   [https://www.youtube.com/watch?v=kbVqTMy8HMg](https://www.youtube.com/watch?v=kbVqTMy8HMg)
 * **Solenoid, relee ja kaitsediood**
-  (link puudu — YouTube: "flyback diode relay solenoid explained")
+  [https://en.wikipedia.org/wiki/Flyback_diode](https://en.wikipedia.org/wiki/Flyback_diode)
 * **ESP32 riistvarataimer**
-  (link puudu — YouTube: "ESP32 hardware timer interrupt")
+  [https://docs.espressif.com/projects/arduino-esp32/en/latest/api/timer.html](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/timer.html)
 * **Falstad**
   [https://www.falstad.com/circuit/circuitjs.html](https://www.falstad.com/circuit/circuitjs.html)
 
@@ -128,13 +128,13 @@ Mähisel on üks omadus, mis teeb elektroonika katki: kui vool välja lülitatak
 
 **Impulss.** Tilk on klapi lahtioleku aeg. Kui seda aega loeb programmi põhitsükkel, mis samal ajal joonistab ekraani ja saadab ridu, on impulss iga kord natuke erineva pikkusega, ja tilk ka. Impulsi pikkuse loeb **riistvarataimer**: sa ütled talle millisekundid, ta sulgeb klapi ise, ükskõik mida ülejäänud programm sel hetkel teeb.
 
-Taimer lülitab Atomi viiku, aga klappi lülitab relee, ja relee on mehaaniline lüliti. Tal kulub mõni millisekund, et kinni minna, ja mõni, et lahti minna, ja need kaks ei ole võrdsed. Seepärast on ostsilloskoobil kaks kanalit: üks Atomi viigul, teine klapi mähisel. Käsk oli 200 ms: kui pikk oli impulss viigul, ja kui pikk mähisel? Viis pikkust, kümme korda igaüht. Keskmine ja kõikumine. Vahe viigu ja mähise vahel on relee. Vaata sisselülitamise serva ka lähedalt: kas kontakt põrkab?
+Taimer lülitab Atomi viiku, aga klappi lülitab relee, ja relee on mehaaniline lüliti. Tal kulub mõni millisekund, et kinni minna, ja mõni, et lahti minna, ja need kaks ei ole võrdsed. Seepärast on ostsilloskoobil kaks kanalit: üks Atomi viigul, teine klapi mähise ahelas. **NB! Maandusoht:** kahe kanaliga ostsilloskoobi mõlema kanali maaklambrid on seesmiselt kokku ühendatud (ja maandatud). Kui Atomi toide ja klapi toide on relee abil eraldatud, ära pane Ch2 maaklambrit klapi mähise peale nii, et lühistad toite või rikud eralduse — kasuta ühist maad ainult madala külje miinusklemmil (kui klapi toide on ujuv/eraldatud ja mõõdad mähise lülitatavat klemmi) või mõõda diferentsiaalselt kahe sondiga (`CH2 − CH3`). Käsk oli 200 ms: kui pikk oli impulss viigul, ja kui pikk mähisel? Viis pikkust, kümme korda igaüht. Keskmine ja kõikumine. Vahe viigu ja mähise vahel on relee. Vaata sisselülitamise serva ka lähedalt: kas kontakt põrkab?
 
 **Relee piirid.** Relee on lihtne ja annab täieliku eralduse, aga tal on piirid, ja need tuleb numbritega teada. Leia mooduli pealt relee nimi ja tema andmeleht. Kolm küsimust. Kas kontakt kannab klapi pinget ja voolu alalisvoolul, varuga? Mis on mõõdetud sisse- ja väljalülitamise aeg võrreldes andmelehega, ja mis on siis lühim tilk, mida relee üldse teha saab? Ja kui kaua ta vastu peab: andmeleht ütleb kontakti elektrilise eluea lülituste arvuna; jaga see tilkade arvuga, mida masin päevas teeb, ja saad päevad. Mähis on induktiivne koormus, ja selle all kulub kontakt kiiremini kui andmelehe takistuslikul koormusel. See on teine põhjus, miks diood peal on. Relee ei sobi ka kiireks lülitamiseks: PWM-iga mähise voolu pärast avanemist alla võtta, et klapp vähem soojeneks, ta ei saa. Hilisemates laborites tuleb sama töö jaoks MOSFET; siis on sul need numbrid, millega teda võrrelda.
 
 Ja üks asi, mida ostsilloskoop ei näe: klapp ise on samuti mehaaniline ja tal kulub avanemiseks aega. Rõhukõver näitab seda. Kui kaua pärast käsku hakkab rõhk süstla harus tõusma? See on lühim impulss, millel on üldse mõtet.
 
-**Kus andur istub.** Sul on üks andur. Ta võib istuda pumba voolikus enne klappi: siis näeb ta nappa ja pumba rõhku, aga tilka ainult läbi klapi. Või klapi ja süstla vahel: siis näeb ta tilka teravalt ja nappa üldse mitte, ja ta istub koos Y-ga käe otsas. Vali, ja ütle, millest sa loobusid. Õppejõult saad kaks 4 mm Y-kiirliitmikku: üks napi harule, teine andurile.
+**Kus andur istub.** Sul on üks andur. Ta võib istuda pumba voolikus enne klappi: siis näeb ta nappa ja pumba rõhku, aga kinnise otsiku rõhutõus on näha ainult siis, kui napi harus on nõelventiil (muidu jookseb õhk lahtisest napist välja ja rõhk ei tõuse). Või klapi ja süstla vahel: siis näeb ta tilka ja ummistust teravalt, aga kuna 3/2 klapp laseb vooluta süstla õhku, ei näe ta enam nappa ega saa juhtida imemist (Labori 1–2 pumbajuhtimine ja pooliku haarde kontroll vajavad andurit enne klappi või teist andurit). Vali, ja ütle, millest sa loobusid (või miks vajad napi harule nõelventiili). Õppejõult saad kaks 4 mm Y-kiirliitmikku: üks napi harule, teine andurile.
 
 **UV LED** saab sama kohtlemise: Atom lülitab ta draiveri kaudu sisse ja taimer lülitab välja. LED ei jää põlema sellepärast, et käsk "välja" ei jõudnud kohale.
 
@@ -151,7 +151,7 @@ Kõigepealt see, mida sa hoiad paigal. Rõhk: Labori 1 riba hoiab pumpa kahe lü
 
 Siis muuda ühte asja: impulsi pikkust. Vähemalt viis pikkust, lühimast, mis üldse midagi välja annab, kuni sellise, mis on ilmselgelt liiga suur. Kümme tilka igaühega. Nii väikest tilka nihikuga ei mõõda: serv on hägune, ja 0,1 mm viga 5 mm laigul on mitu protsenti pindalast. Tilgad mõõdetakse pildilt.
 
-**Tilgaplaat.** Prindi hele PLA plaat, valge või kollane, et hall vaik tema peal paistaks, ja prindi plaadile mõõtkava: näiteks 10 mm ruudustik või joonlaud. Robot paneb plaadile 5 × 5 tilka. Read on impulsi pikkused, veerud kordused, nii et kümme kordust on kaks plaati. Tilkade vahe peab olema suurem kui suurim laik, muidu sulavad naabrid kokku; selle annab esimene proovikord. Siis läheb peale klaas, aga mitte otse tilkade peale, vaid **vahetükkidele**, mis hoiavad teda plaadist kindlal kõrgusel. Siis on iga laik ühepaksune kiht, ja ruumala on pindala korda kõrgus. Ilma vahetükkideta sõltub laik sellest, kui kõvasti ja kui kaua klaas peal oli, ja kaks sama tilka annavad kaks eri laiku. Tee tilgad kiiresti järjest: esimene vajub laiali ja kõveneb toavalguses natuke, kuni viimane tuleb. Kõvenda kogu plaat lambiga ja alles siis pildista.
+**Tilgaplaat.** Prindi hele PLA plaat, valge või kollane, et hall vaik tema peal paistaks, ja prindi plaadile mõõtkava: näiteks 10 mm ruudustik või joonlaud. Robot paneb plaadile 5 × 5 tilka. Read on impulsi pikkused, veerud kordused, nii et kümme kordust on kaks plaati. Tilkade vahe peab olema suurem kui suurim laik, muidu sulavad naabrid kokku; selle annab esimene proovikord. Siis läheb peale klaas, aga mitte otse tilkade peale, vaid **vahetükkidele**, mis hoiavad teda plaadist kindlal kõrgusel — ja pane klaasi alla mittekleepuv eralduskile (FEP/PTFE-kile või sile läbipaistev teip), muidu liimib UV-kõvendamine klaasi igaveseks tilgaplaadi külge kinni. Siis on iga laik ühepaksune kiht, ja ruumala on pindala korda kõrgus. Ilma vahetükkideta sõltub laik sellest, kui kõvasti ja kui kaua klaas peal oli, ja kaks sama tilka annavad kaks eri laiku. Tee tilgad kiiresti järjest: esimene vajub laiali ja kõveneb toavalguses natuke, kuni viimane tuleb. Kõvenda kogu plaat lambiga ja alles siis pildista.
 
 **Pilt.** Pildistab tööriista kaamera, see sama kaameramoodul, mis 3D printimise Laboris 2 napa kõrvale läks. Robot hoiab teda iga kord täpselt samal kõrgusel ja risti plaadiga, ja viib ta iga tilga kohale: tilkade kohad on ruudustikus teada, ja kaamera nihe flantsi suhtes on failis `tool_offsets.md`. Mine nii lähedale, et kahe impulsi pikkuse tilkade vahe on pikslites kindlasti näha — aga mitte lähemale, kui kaamera teravaks saab: tema objektiivil on lähim teravuse kaugus, ja udune serv on sama halb kui nihik. Leia see kõrgus katsega ja kirjuta üles. Arvuta, mitu mm on üks piksel sellel kõrgusel ja mitu pikslit on väikseima tilga läbimõõt. Valgus on hajus või tuleb küljelt, nii et klaasi peegeldus laikude peale ei jää; UV LED pildistamise ajal ei põle. Mõõtkavast tuleb mm piksli kohta: kuna kõrgus on alati sama, piisab ühest mõõtkava pildist iga seansi alguses. Programm eraldab heleda plaadi tumedast vaigust lävega ja loeb iga laigu pikslid kokku: pikslid → mm² → ruumala. Kontrolli läve: joonista leitud laikude piirjooned pildi peale tagasi ja vaata, kas nad on seal, kus laik päriselt on. Arvuta ka, mitu protsenti pindalast teeb üks piksel laigu serval: see on su mõõtmise täpsus, ja ta peab olema palju väiksem kui kõikumine, mida sa mõõta tahad.
 
@@ -193,7 +193,7 @@ Kirjuta üles: toores ja filtreeritud muutumise kiirus samal kõveral; spektrid 
 
 Nüüd tehakse sama otsus riistvaras.
 
-**Falstadis enne.** Komparaator võrdleb kahte pinget ja tema väljund on üks kahest: kõrge või madal. Ühes sisendis on sinu signaal — kas op-ampi väljund ise või tema tuletis, olenevalt sellest, mille sa osas 3 valisid —, teises on lävi. Kolm sisendit, mida proovida: tavaline tilk, kinnine otsik, ja tavaline tilk, mille peal on müra. Komparaator peab lülituma teise peale ja mitte esimese ega kolmanda peale.
+**Falstadis enne.** Komparaator võrdleb kahte pinget ja tema väljund on üks kahest: kõrge või madal. Ühes sisendis on sinu analoogsignaal — op-ampi väljund ise (kui tahad riistvaras võrrelda tuletist `dP/dt`, vajab see eraldi analoogset RC-filtri ja diferentsiaatori astet lisakanaliga, sest ühe LM358N mõlemad pooled on juba võimendi ja komparaatori all kinni) —, teises on lävi. Kolm sisendit, mida proovida: tavaline tilk, kinnine otsik, ja tavaline tilk, mille peal on müra. Komparaator peab lülituma teise peale ja mitte esimese ega kolmanda peale.
 
 Kolmas on see, mis esimesel korral ei õnnestu. Kui signaal on täpselt läve juures, lülitab müra komparaatorit edasi-tagasi kümneid kordi. Lahendus on **hüsterees**: natuke väljundist tagasi sisendisse, nii et sisselülitamise lävi on kõrgemal kui väljalülitamise oma. See on Schmitti triger, ja see on sama mõte, mis Labori 1 pumbajuhtimise riba: kaks läve ühe asemel, et asi värisema ei jääks. Takistid tulevad Falstadist.
 
@@ -209,7 +209,7 @@ alarm püsib, kuni tuleb {"cmd":"clear"}
 
 Katkestuse alguse paneb paika protsessor: kui komparaatori väljund viigul muutub, peatab protsessor põhitsükli riistvaraliselt mõne mikrosekundi jooksul, ükskõik mida programm parasjagu teeb. Katkestuse pikkus on aga sinu kätes, sest kuni katkestuse funktsioon käib, seisab kõik muu — põhitsükkel, ekraan, UART —, ja seepärast tehakse seal ainult see, mis ei saa oodata: klapp kinni ja lipp püsti. Lipp on üks muutuja, mida põhitsükkel igal ringil vaatab, ja kui ta on püsti, teeb põhitsükkel ülejäänu — ekraani, rea arvutile ja alarmi luku —, nii et katkestus ise jääb lühikeseks. Alarm jääb lukku. Süsteem, mis pärast ummistust ise uuesti proovib, pumpab kinnisesse süstlasse teist korda.
 
-**Mõõda, kui kiire see on.** Ostsilloskoobi üks kanal on rõhk, teine pinge klapi mähisel, mitte Atomi viigul: relee lahtilaskmise aeg on osa reageerimise ajast. Kinnine otsik peal. Aeg hetkest, mil rõhk ületab läve, hetkeni, mil klapp lahti lastakse. Kümme korda.
+**Mõõda, kui kiire see on.** Ostsilloskoobi üks kanal on rõhk (Atomi/op-ampi pool), teine pinge klapi mähise ahelas, mitte Atomi viigul: relee lahtilaskmise aeg on osa reageerimise ajast (jälgi sama maandusreeglit mis osas 1: kahe kanali maaklambrid on ostsilloskoobis koos, nii et ära lühistage eraldatud klapitoite klemme). Kinnine otsik peal. Aeg hetkest, mil rõhk ületab läve, hetkeni, mil klapp lahti lastakse. Kümme korda.
 
 Siis ehita sama kaitse ilma katkestuseta: põhitsükkel loeb iga ringiga andurit ja võrdleb lävega. Mõõda sama aeg, kümme korda. Ja siis anna põhitsüklile tööd — joonista ekraanile, saada ridu — ja mõõda uuesti. Katkestuse number ei tohiks muutuda. Põhitsükli oma muutub. Kirjuta kõrvale ka see, kui kaua kummagi tööle saamine võttis: kiirem lahendus on tavaliselt ka see, mille kallal kauem istuti, ja mõlemad numbrid kuuluvad otsuse juurde.
 
@@ -248,7 +248,7 @@ Mõtle näiteks: kas LED ja draiver, mille meeskond valis, sobivad kokku — voo
 | Tööfailid — Atomi püsivara taimeri, katkestuse ja alarmi lukuga, logija, `drops.csv` koos kõveratega, analüüsi märkmik | 5 p |
 | Analüüs — impulss käsu ja mõõdetu kõrval, tilga suurus impulsi vastu hajuvusega, toores ja filtreeritud muutumise kiirus spektritega, filtri viivitus, reageerimise aeg katkestusega ja ilma | 5 p |
 | Prototüüp — klapp vooluta laseb süstla õhku, tilk retsepti järgi hoiab klaasi ja ei jõua servani, kinnine otsik ja tühi süstal annavad alarmi, tavaline tilk ei anna | 5 p |
-| Dokumentatsioon — README, arenduspäevik, `recipe.md`, `latency.csv`, Falstadi eksport, `pump_control.md` uuendatud, `bom.md`, AGENTS.md | 5 p |
+| Dokumentatsioon — README, arenduspäevik, `recipe.md`, `latency.csv`, Falstadi eksport, `bom.md`, AGENTS.md | 5 p |
 | **Kokku** | **20 p** |
 
 ### Kaitsmine
@@ -257,7 +257,7 @@ Link git repole, tag `data-acquisition-lab3`.
 
 Kaitsmine on lihtne suuline 15 minuti jutuajamine. Teed ühe tilga retsepti järgi ja näitad selle rõhukõverat. Paned peale kinnise otsiku ja näitad ostsilloskoobil, kuidas klapp lahti lastakse ja kui kiiresti. Näitad, et teine tilk ei tule enne, kui alarm on maha võetud. Avad oma arenduspäeviku. Õppejõud küsib umbes viis küsimust selle kohta, kuidas sa selle tegid. Kui esimesel korral ei õnnestu, tuled uuesti.
 
-Repos on kaustas `data-acquisition/lab3/`: `src/` püsivara ja logijaga, `data/` kaustas `drops.csv`, `placement.csv`, kõverad ja tilgaplaatide pildid, tilgaplaadi lähtefail ja STL, ekraanipoole mudeli lähtefail ja STL, `notebooks/` tilkade, muutumise kiiruse ja spektritega, `docs/` skeemi foto, ostsilloskoobi piltide, Falstadi ekspordi, `recipe.md`, `latency.csv`, uuendatud `pump_control.md` ja `bom.md`-ga, `README.md` selle labori kohta, ja `AGENTS.md` uuendatud.
+Repos on kaustas `data-acquisition/lab3/`: `src/` püsivara ja logijaga, `data/` kaustas `drops.csv`, `placement.csv`, kõverad ja tilgaplaatide pildid, tilgaplaadi lähtefail ja STL, ekraanipoole mudeli lähtefail ja STL, `notebooks/` tilkade, muutumise kiiruse ja spektritega, `docs/` skeemi foto, ostsilloskoobi piltide, Falstadi ekspordi, `recipe.md`, `latency.csv` ja `bom.md`-ga, `README.md` selle labori kohta, ja `AGENTS.md` uuendatud.
 
 ### Arenduspäevik
 
