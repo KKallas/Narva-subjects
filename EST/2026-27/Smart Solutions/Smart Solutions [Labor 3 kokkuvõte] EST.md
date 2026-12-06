@@ -8,11 +8,11 @@ Laboris 2 käis kaugjuhtimine läbi postkontori: kasutaja jättis sõnumi, Atom 
 
 Teid on kaks ja nad jäävad lahku. **Postkontor** on avalik leht Laborist 2: sealt jäetakse sõnum, aga robotit otse ei liigutata ja kaamerapilti ei ole. **Otsetee** on VPN: kes on tunnelis, on justkui labori võrgus, näeb jaama lehte ja kaameraid ja liigutab robotit kohe. Kes ei ole tunnelis, ei näe midagi, isegi mitte seda, et seal midagi on.
 
-Selleks on vaja kahte asja, mida seni ei olnud: oma **ruuter**, kus alamvõrk, aadresside jagamine, NAT, tulemüür ja ruutimistabel päriselt elavad, ja **tunnel** sinu ruuteri ja dropleti vahel. Ja kui robot on kaugelt kättesaadav, ei ole ta enam ruumis, kus sina oled. Ohutus muutub.
+Selleks on vaja kahte asja, mida seni ei olnud: oma **ruuter**, kus alamvõrk, aadresside jagamine, NAT, tulemüür ja ruutimistabel päriselt elavad, ja **tunnel** sinu ruuteri ja dropleti vahel. Kuna robot on nüüd kaugelt **otse** juhitav (mitte ainult valmis tööde järjekorrana nagu Laboris 2), muutub ohutus veel rangemaks.
 
 Viis osa:
 
-**1. Ruuter** — aadressiplaan enne paberil, siis karbis: robot, jaam, Atom, kaameramoodul ja telefon ühes võrgus, igaüks iga kord sama aadressiga. Roboti aadress 192.168.1.6 on tal sees; kas ehitad võrgu selle ümber või muudad seda, on sinu otsus. Tulemüür ei lase väljast midagi sisse, ja ruuteri vaikimisi parool on vahetatud. Tulemus: aadressiplaan tabelina ja draw.io-s, ja Labori 1 ja 2 asjad töötavad uues võrgus edasi.
+**1. Ruuter** — aadressiplaan enne paberil, siis karbis: robot, jaam, Atom ja kaameramoodul ühes võrgus, igaüks iga kord sama aadressiga (telefon liitub hiljem üle VPN-i). Roboti aadress 192.168.1.6 on tal sees; kas ehitad võrgu selle ümber või muudad seda, on sinu otsus. Tulemüür ei lase väljast midagi sisse, ja ruuteri vaikimisi parool on vahetatud. Tulemus: aadressiplaan tabelina ja draw.io-s, ja Labori 1 ja 2 asjad töötavad uues võrgus edasi.
 
 **2. Ruutimistabel ja NAT** — jaama ja ruuteri tabel lahti, iga rea kohta üks lause. Kolm teekonda — robotini, dropletini, internetti — ennustatakse enne ja mõõdetakse pärast. Siis dropleti logist: mis aadressi pealt Atomi kõne tuleb ja miks see ei ole Atomi aadress. Tulemus: `docs/routing.md`, ennustus ja tulemus kõrvuti.
 

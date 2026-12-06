@@ -14,7 +14,7 @@ Laborite 1–3 lõpuks on sul robot, jaam, Atom, kaks kaamerat, ruuter, tunnel j
 
 Selles laboris on kaks poolt.
 
-**Ühine andmebaas.** Kõik kirjed lähevad ühte kohta dropletis, ühes kujus, ja igal kirjel on silt, mis meeskonnalt ta tuli. **Üks andmebaas, üks kirje kuju, kõik meeskonnad.** Jaam saadab, droplet võtab vastu, ja kumbki pool ei kaota midagi ka siis, kui tunnel vahepeal ära kukub. Kirje kuju lepitakse Andmehõivega kokku, ja pärast kaitsmist seda enam ei muudeta: Andmehõive Labor 5 õpib nende kirjete peal.
+**Ühine andmebaas.** Kõik kirjed lähevad ühte kujusse, ja igal kirjel on silt, mis meeskonnalt ta tuli: **üks kirje kuju, ühine andmebaas kõigile meeskondadele** (meeskond seadistab ja katsetab MQTT vahendaja, kuulaja ja andmebaasi oma Labori 2–3 dropletis ning saadab kokkulepitud ühisesse kursuse andmebaasi dropletisse või jagatud eksemplari vastavalt õppejõu antud aadressile). Jaam saadab, droplet võtab vastu, ja kumbki pool ei kaota midagi ka siis, kui tunnel vahepeal ära kukub. Kirje kuju lepitakse Andmehõivega kokku, ja pärast 27.11.26 lukustamist (`v1`) seda enam ei muudeta: Andmehõive Labor 5 õpib nende kirjete peal.
 
 **Töövoo salvestaja.** Seni õpetati robotile punkte ükshaaval, ja tsükli kirjutas keegi koodi. Nüüd õpetab operaator terve tsükli lehelt: liigutab kätt, vaatab kaamerast, vajutab "salvesta" igas punktis, valib tegevuse — napp sisse, napp välja, doseeri N ms, kõvenda N s, puhu, oota — ja salvestab. "Mängi" teeb tsükli läbi. Töövoog on JSON-fail repos: teda saab võrrelda, teisele meeskonnale anda ja käsitsi parandada. Labori 1 punktide õpetamine kasvab selleks; midagi ei visata ära.
 
@@ -44,10 +44,10 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
 **Peab olema tehtud**
 
 - [ ] Kirje kuju kokku lepitud Andmehõivega ja kõigi meeskondadega ühises repos [narva-kirjed](https://github.com/KKallas/narva-kirjed): meeskond lisatud, vähemalt üks oma PR sees, teiste PR-idele heakskiit antud. `docs/record.md` viitab tagile `v1`. Iga välja nimi, ühik ja kust ta tuleb.
-- [ ] Andmebaas dropletis, kättesaadav ainult tunneli kaudu. Igal meeskonnal oma kasutaja ja õigus kirjutada ainult oma siltidega.
+- [ ] MQTT vahendaja ja andmebaas dropletis, kättesaadavad ainult tunneli kaudu. Igal meeskonnal oma MQTT kasutaja ja õigus kirjutada ainult oma meeskonna teemasse (kuulaja kirjutab andmebaasi).
 - [ ] Jaam saadab iga tsükli kirje; droplet kirjutab ta andmebaasi meeskonna sildiga.
 - [ ] 500 kirjet saadetud ja üle loetud: mitu saadeti, mitu jõudis, mitu oli topelt. Kadunud kirjeid null.
-- [ ] Tunnel võetud maha keset jooksu ja Atom tõmmatud vooluta keset tsüklit: kirjed ootasid ja jõudsid hiljem kohale, ükski kaks korda.
+- [ ] Tunnel võetud maha keset jooksu ning Atomi puhver testitud voolukatkestusega (jaam korraks lahti, et lõpetatud tsükli kirje jääks välkmällu ootele, siis Atom vooluta): kirjed ootasid ja jõudsid hiljem kohale, ükski kaks korda.
 - [ ] Töövoo salvestaja jaama lehel: punkt, tegevus, salvesta, mängi. Töövoog JSON-failina repos.
 - [ ] Üks töövoog mängitud läbi 20 korda järjest, iga kord sama tulemusega.
 - [ ] Operaatori lukk: teine kasutaja näeb, aga ei juhi. Luku vabastamine on kirjas ja proovitud.
@@ -98,7 +98,6 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
 * **JSON-RPC** — üks päring, üks vastus, number vahel
   [https://www.youtube.com/watch?v=WEp6b5mfnuI](https://www.youtube.com/watch?v=WEp6b5mfnuI)
 * **Andmebaasi konsultatsioon** — MQTT, andmebaas ja kirje kuju samm-sammult. Aeg lepitakse meeskondadega jooksvalt kokku. Tule sinna oma kirje kujuga.
-  [Ainepassi kontakttunnid](../../Smart%20Solutions/SVNC.00.321_SO%20EST%20v2.md#kontakttundide-ajakava)
 
 *Lisa siia oma allikaid ja kasulikku infot, mis aitaks sul projektist aru saada ka aastaid hiljem, kui selle uuesti lahti teed.*
 
@@ -114,7 +113,7 @@ Kuju elab ühes kohas, kõigi meeskondade jaoks: **[github.com/KKallas/narva-kir
 
 **Rääkige enne omavahel läbi.** Kui iga meeskond paneb oma ettepaneku omaette, on seal varsti viis kuju, ja kellegi andmeid ei saa kellegi teise omadega võrrelda. Küsimus läheb kõigepealt issue'sse, kokkulepe tehakse seal, ja alles siis tuleb PR. Esimene PR: lisa oma meeskond faili `meeskonnad.md`. Kuju läheb lukku **27.11.26**, tagiga `v1`.
 
-Igal väljal on nimi, ühik ja päritolu. Iga kirje juures on meeskond, aeg ja tsükli number, ja tsükli number on unikaalne: sellest teab andmebaas, et sama kirje tuli kaks korda.
+Igal väljal on nimi, ühik ja päritolu. Iga kirje juures on meeskond, aeg ja tsükli number, ja paar `(meeskond, tsükli number)` on unikaalne: selle järgi tunneb süsteem ära, et sama kirje tuli kaks korda.
 
 ```
 {"cycle": 1287, "team": "A", "t": "2026-11-30T14:02:11", "pulse_ms": 140, "pressure_kpa": 22.0,
@@ -144,11 +143,11 @@ Kirjuta üles: skeem draw.io-s, jaamast andmebaasini; vahendaja ja andmebaasi se
 
 Laboris 3 mõõtsid sa, et tunnel katkeb. Kui ta katkeb keset jooksu, ei tohi kirjed kaduda.
 
-Seega kirje ei kao jaamast enne, kui droplet on öelnud, et sai. Kuni seda ei ole, ootab ta puhvris ja saadetakse uuesti. Ja kuna ta võib nii jõuda kaks korda, viskab andmebaas topelt välja tsükli numbri järgi.
+Seega kirje ei kao jaamast enne, kui droplet on öelnud, et sai. Kuni seda ei ole, ootab ta puhvris ja saadetakse uuesti. Ja kuna ta võib nii jõuda kaks korda, peab topeltkirje välja viskama paar `(team, cycle)` — pane tähele: relatsioonilises/TimescaleDB andmebaasis teeb seda `UNIQUE(team, cycle)`, aga **InfluxDB** deduplitseerib ainult `(measurement, sildid, ajatempel)` järgi (mitte välja `cycle` järgi!), nii et InfluxDB puhul peab korduvsaatmisel säilima algne ajatempel `t` või peab kuulaja deduplitseerima enne kirjutamist.
 
-Atom on teine koht, kus asjad kaovad: kui ta taaskäivitub keset tsüklit, on tema mälus olnud read läinud. Kirjuta tsükli lõpu sündmus Atomi välkmällu enne, kui ta saadetakse, ja kustuta alles siis, kui jaam on kinnitanud.
+Atom on teine koht, kus asjad kaovad: kui ta taaskäivitub enne, kui jaam on tsükli lõpu kätte saanud, on tema RAM-is olnud read läinud. Kirjuta tsükli lõpu sündmus Atomi välkmällu enne, kui ta saadetakse, ja kustuta alles siis, kui jaam on kinnitanud.
 
-Siis proovi. Võta tunnel maha keset jooksu, kümme minutit, ja pane tagasi. Tõmba Atom vooluta keset tsüklit. Mõlemal korral: mitu kirjet ootas, mitu jõudis, mitu oli topelt.
+Siis proovi. Võta tunnel maha keset jooksu, kümme minutit, ja pane tagasi. Atomi välkmälu puhvri katseks ühenda jaam korraks lahti (et vähemalt üks lõpetatud tsükli sündmus jääks Atomi välkmällu kinnitamata kujul ootele), tõmba siis Atom vooluta ja anna vool tagasi koos jaamaga. Mõlemal korral: mitu kirjet ootas, mitu jõudis, mitu oli topelt.
 
 Kirjuta üles: kuidas puhver töötab, samm-sammult; mitu kirjet mahub puhvrisse ja mis juhtub, kui ta saab täis; kaks katset ja nende loendused.
 

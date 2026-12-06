@@ -26,7 +26,7 @@ Igaüks neist töötab eraldi. Aga eraldi ei joonista neist ükski. Puudu on see
 Selles laboris on kolm osa:
 
 1. **Robot.** Pane MG400 tööle oma sülearvutist. Õppejõud annab baaspaketi: Pythoni programm, mis avab brauseris lehe liugurite, salvestatud asendite ja pumba nuppudega. Sinu töö: pane pakett tööle, kontrolli, kas paketi eeldused (aadressid, pumba liinid) vastavad tõele, ja õpeta robotile neli asendit.
-2. **Ekraan.** Laadi AtomS3-le PlatformIO-st püsivara, mis teeb oma WiFi võrgu ja näitab lehte, kust saab pildi ekraanile saata. Kui telefon selle võrguga liitub, peab leht ise lahti minema, ilma et keegi aadressi trükiks. Lehele tuleb ka seadete ja testinuppude osa. See leht jääb kogu aastaks: kõik, mis hiljem Atomi külge tuleb (rõhuandur, UART, klapp, LED), saab oma seaded ja testinupu siia, mitte eraldi lehele.
+2. **Ekraan.** Laadi AtomS3-le PlatformIO-st püsivara, mis teeb oma WiFi võrgu ja näitab lehte, kust saab pildi ekraanile saata. Kui telefon selle võrguga liitub, peab leht ise lahti minema, ilma et keegi aadressi trükiks. Lehele tuleb ka seadete ja testinuppude osa. See leht jääb kogu aastaks: kõik, mis hiljem Atomi külge tuleb (rõhuandur, postkontori seaded, klapp, LED), saab oma seaded ja testinupu siia, mitte eraldi lehele.
 3. **Täht.** Atomi nupp valib tähe. Täht jõuab jaama. Jaam saadab robotile liikumiskäsud ja robot joonistab tähe paberile. Vähemalt kolm tähte.
 
 Esimene asi on tellimus. Esimesel päeval uusi osi ei ole: mõtle välja, mida see labor üldse vajab ja mis riiulil puudu on, ja kirjuta see tellimuseks, mis läheb välja 22.09. Tellitu jõuab kohale selle labori ajal. Seni ehita sellest, mis riiulil on.
@@ -127,7 +127,7 @@ Alguspunkt on ESP32-Image-Server, kaust `atom-image-server`. Ava see PlatformIO-
 
 Sinu esimene töö on captive portal. See tähendab: telefon liitub Atomi WiFi võrguga ja leht avaneb ise, keegi ei trüki aadressi. Kuidas see töötab: Atomi DNS vastab igale nimele Atomi enda aadressiga. Telefon küsib liitumisel mõnda kindlat kontrollaadressi. Atom vastab sellele lehega. Logi, mida telefon küsis. Android ja iPhone küsivad erinevaid aadresse.
 
-Sinu teine töö on seadete ja testide osa lehel. Praegu läheb sinna: võrgu nimi ja parool, jaama aadress, testinupp, mis näitab ekraanil olekut. See osa jääb ja kasvab. Laboris 2 tulevad siia rõhuanduri lugem ja UART test, hiljem klapp ja LED. Reegel: iga riistvara, mis Atomi külge tuleb, saab oma seaded ja testinupu sellele samale lehele. Eraldi lehti ei tehta.
+Sinu teine töö on seadete ja testide osa lehel. Praegu läheb sinna: võrgu nimi ja parool, jaama aadress, testinupp, mis näitab ekraanil olekut. See osa jääb ja kasvab. Laboris 2 tulevad siia rõhuanduri lugem/kalibreerimine ja postkontori seaded, hiljem klapp ja LED. Reegel: iga riistvara, mis Atomi külge tuleb, saab oma seaded ja testinupu sellele samale lehele. Eraldi lehti ei tehta.
 
 Kirjuta üles:
 
@@ -141,10 +141,10 @@ Kirjuta üles:
 
 Andmehõive Labori 1 osas 5 teeb meeskond Atomi nupu nii, et lühike vajutus valib tähe ja pikk vajutus saadab selle. Sinu töö algab sealt, kus täht Atomist välja läheb.
 
-Kanal on see, kuidas täht Atomist jaama jõuab. Selle lepite ise kokku. Atom on WiFi võrk ja HTTP server, seega on kaks võimalust: jaam küsib Atomilt aeg-ajalt, kas uut tähte on, või Atom saadab tähe ise jaamale. Kumbki sobib. Täht on üks JSON rida. Jaam paneb vastuvõtmisel ajatempli juurde.
+Kanal on see, kuidas täht Atomist jaama jõuab. Selle lepite ise kokku. Atom on WiFi võrk ja HTTP server, seega on kaks võimalust: jaam küsib Atomilt aeg-ajalt, kas uut tähte on, või Atom saadab tähe ise jaamale. Kumbki sobib. Täht on üks JSON rida (vajadusel koos Atomi `t_ms` väljaga). Jaam paneb vastuvõtmisel oma ajatempli juurde.
 
 ```
-Atom → jaam:   {"letter":"A"}
+Atom → jaam:   {"letter":"A"}   (või koos Atomi kellaga {"letter":"A","t_ms":123456})
 jaam → robot:  täht → punktide nimekiri → MovL punkt-punktilt, pliiats üles joonte vahel
 ```
 ```
@@ -158,7 +158,7 @@ Kirjuta üles:
 
 * kanal failis `docs/letter_channel.md`: kes võtab kellega ühendust, aadress, formaat;
 * kolm tähte punktidena ja pliiatsi Z failis `docs/letters.md`; joonistatud täht mõõdetud joonlauaga ja võrreldud kavandatud suurusega;
-* kolmkümmend nupuvajutust failis `docs/latency.csv`. Iga vajutuse kohta kolm ajatemplit: Atom saatis, jaam sai, jaam saatis esimese käsu robotile. Iga hüppe kohta keskmine ja maksimum.
+* kolmkümmend nupuvajutust failis `docs/latency.csv`. Kuna AP-režiimis Atomil ei ole sünkroonitud kella (RTC/NTP), mõõda jaama kellaga `jaam sai → jaam saatis esimese käsu robotile` ning Atom ↔ jaam võrguhüppe jaoks kas mõõdetud edasi-tagasi aeg (`RTT / 2`) või sünkrooni enne katset Atomi `millis()` nihe jaama kella suhtes (kirjuta meetod juurde). Iga hüppe kohta keskmine ja maksimum.
 
 **KAARDISTA ISE — vastused.** Iga osa kohta: numbrid, ühikud, kus fail on. Tegemata asja kohta üks rida, miks.
 
@@ -173,7 +173,7 @@ Kirjuta üles:
 
 ### Komponendid selle labori jaoks
 
-Tellimus läheb välja 22.09.26 ja jõuab kohale enne kaitsmist. Valmis nimekirja ei ole: meeskond käib labori alguses läbi ja paneb tellimuse ise kokku faili `docs/bom.md`, iga rea juures üks lause, milline osa seda küsib. Mõtle näiteks, kas igal sülearvutil on Etherneti port või adapter, kas USB-C kaableid jätkub ja millega robot joonistab, kuni hoidikut ei ole.
+Tellimus läheb välja 22.09.26 ja jõuab kohale enne kaitsmist. Valmis nimekirja ei ole: meeskond käib labori alguses läbi, paneb tellimuse ise kokku faili `docs/bom.md` (iga rea juures üks lause, milline osa seda küsib) ja kannab read ühisesse tellimistabelisse: [https://moodle.ut.ee/mod/url/view.php?id=1535601](https://moodle.ut.ee/mod/url/view.php?id=1535601). Mõtle näiteks, kas igal sülearvutil on Etherneti port või adapter, kas USB-C kaableid jätkub ja millega robot joonistab, kuni hoidikut ei ole.
 
 ### Hindamiskriteeriumid
 
@@ -215,7 +215,7 @@ Repos on kaustas `smart-solutions/lab1/`:
 **Väljundid**
 * Andmehõive L1 saab siit: pumba juhtimine käsurealt (imemine ja puhumine) alates teisest nädalast; tähe kanali kokkulepe.
 * 3D printimise L1 saab siit: robot, mis joonistab hoidikuga tähe.
-* Nutikad Lahendused L2 saab siit: Atomi leht, kuhu tööriistaplaadi seaded ja testid juurde tulevad; jaam, mille külge tööriistaplaat käib.
+* Nutikad Lahendused L2 saab siit: Atomi leht, kuhu rõhuanduri ja postkontori seaded/testid juurde tulevad; jaam, millele lisanduvad kaamerad ja kaugjuhtimine postkontori kaudu.
 
 **KAARDISTA ISE, lõpus.**
 * Git repo ja tag:
